@@ -9,17 +9,17 @@ export const Footer: React.FC = () => {
             <span className="font-serif text-lg font-semibold tracking-widest text-[#171717]">
               TAMBURINS
             </span>
-            <span className="text-[10px] font-mono tracking-widest uppercase text-[#171717]/50">
-              Official Olfactory Showcase
+            <span className="text-xs font-mono tracking-widest uppercase text-[#171717]/55">
+              Olfactory Showcase
             </span>
           </div>
-          <p className="font-mono text-[11px] text-[#171717]/60">
+          <p className="font-mono text-xs text-[#171717]/65">
             &copy; 2026 TAMBURINS. Sculptural Fragrance Experience. All Rights Reserved.
           </p>
-          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[#171717]/80 text-[11px] font-mono tracking-wider">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[#171717]/80 text-xs font-mono tracking-wider">
             <a
               href="#stores-events"
-              className="hover:text-[#171717] hover:underline transition-colors whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center hover:text-[#171717] hover:underline transition-colors whitespace-nowrap"
             >
               행사 · 매장 안내
             </a>
@@ -27,13 +27,13 @@ export const Footer: React.FC = () => {
               href="https://www.tamburins.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#171717] hover:underline transition-colors whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center hover:text-[#171717] hover:underline transition-colors whitespace-nowrap"
             >
-              Official Store ↗
+              Brand Store ↗
             </a>
             <a
               href="#hero"
-              className="hover:text-[#171717] hover:underline transition-colors whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center hover:text-[#171717] hover:underline transition-colors whitespace-nowrap"
             >
               Back to Top ↑
             </a>
@@ -43,9 +43,9 @@ export const Footer: React.FC = () => {
         {/* Academic / AI Recreation Credit Notice */}
         <div className="pt-5 border-t border-black/10 text-center">
           <p className="text-xs text-[#171717]/75 font-medium tracking-tight leading-relaxed break-keep text-pretty">
-            본 웹페이지는 「AI 아트코딩과 윤리」 강의를 통해 AI로 재현한 홈페이지입니다.
+            본 웹페이지는 「AI 아트코딩과 윤리」 강의를 통해 AI로 재현한 교육용 페이지입니다.
           </p>
-          <p className="text-[11px] font-mono text-[#171717]/50 mt-1 break-keep text-pretty">
+          <p className="text-xs font-mono text-[#171717]/55 mt-1 break-keep text-pretty">
             Recreated with AI for the &ldquo;AI Art Coding &amp; Ethics&rdquo; Lecture · Educational Showcase Credit
           </p>
         </div>

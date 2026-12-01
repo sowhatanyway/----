@@ -531,7 +531,7 @@ export default function App() {
       {/* Mobile-only (<=600px) Fixed Bottom Purchase Bar */}
       <div className="min-[601px]:hidden fixed bottom-0 inset-x-0 z-30 bg-[#F5F4EF]/95 backdrop-blur-md border-t border-black/15 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#171717]/55 block truncate">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#171717]/60 block truncate">
             {activeHeroProduct.koreanName} · {activeHeroProduct.volume}
           </span>
           <span className="text-sm font-semibold text-[#171717] tabular-nums block truncate">

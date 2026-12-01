@@ -453,7 +453,7 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
       className="relative py-20 min-[601px]:py-24 px-4 min-[601px]:px-6 min-[1025px]:px-4 flex flex-col justify-center items-center bg-[#F5F4EF] border-t border-black/10 overflow-hidden"
     >
       <div className="z-20 text-center max-w-[1080px] w-full mx-auto mb-8 select-none">
-        <span className="text-[11px] min-[601px]:text-xs tracking-[0.3em] min-[601px]:tracking-[0.4em] text-[#171717]/60 uppercase block mb-2 font-mono">
+        <span className="text-xs tracking-[0.3em] min-[601px]:tracking-[0.4em] text-[#171717]/60 uppercase block mb-2 font-mono">
           Interactive Sparkle Canvas
         </span>
         <h2 className="font-serif text-3xl min-[601px]:text-4xl min-[1025px]:text-5xl text-[#171717] font-light tracking-tight leading-tight mb-4 break-keep text-pretty">
@@ -473,8 +473,9 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
             return (
               <button
                 key={key}
+                type="button"
                 onClick={() => handlePaletteSelect(key)}
-                className={`px-3.5 min-[601px]:px-4 py-1.5 text-xs rounded-full border transition-all font-medium cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                className={`min-h-[44px] min-[601px]:min-h-[38px] px-4 py-2 text-xs rounded-full border transition-all font-medium cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   isSelected
                     ? 'bg-[#171717] text-white border-[#171717] shadow-md scale-105'
                     : 'border-black/20 hover:border-black bg-white/80 text-[#171717]'
@@ -488,8 +489,8 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
         </div>
 
         {/* Mood Sound Indicator Badge */}
-        <div className="mt-3.5 inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-2xl min-[601px]:rounded-full bg-white/80 border border-black/10 shadow-xs font-mono text-[11px] text-[#171717]/75 max-w-full leading-snug break-keep">
-          <Music className="w-3 h-3 text-[#D4AF37] shrink-0" />
+        <div className="mt-3.5 inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-2xl min-[601px]:rounded-full bg-white/80 border border-black/10 shadow-xs font-mono text-xs text-[#171717]/75 max-w-full leading-snug break-keep">
+          <Music className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
           <span>{activeMoodInfo.soundDesc}</span>
         </div>
       </div>
@@ -504,8 +505,8 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
         <canvas ref={canvasRef} className="w-full h-full block" />
 
         <div className="absolute bottom-5 left-1/2 -translate-x-1/2 pointer-events-none text-center flex flex-col items-center gap-1 w-[90%] min-[601px]:w-auto">
-          <span className="text-[10px] min-[601px]:text-[11px] font-mono tracking-wider min-[601px]:tracking-widest text-[#171717]/65 uppercase bg-white/85 px-3.5 min-[601px]:px-4 py-1.5 rounded-full border border-black/10 shadow-sm backdrop-blur-sm inline-flex items-center justify-center gap-1.5 leading-snug break-keep min-[601px]:whitespace-nowrap">
-            <Sparkles className="w-3 h-3 text-[#D4AF37] shrink-0" />
+          <span className="text-xs font-mono tracking-wider text-[#171717]/70 uppercase bg-white/85 px-3.5 min-[601px]:px-4 py-1.5 rounded-full border border-black/10 shadow-sm backdrop-blur-sm inline-flex items-center justify-center gap-1.5 leading-snug break-keep min-[601px]:whitespace-nowrap">
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
             <span>[ Move for Glitter &amp; Spangles · Click for Scent Burst ]</span>
           </span>
         </div>

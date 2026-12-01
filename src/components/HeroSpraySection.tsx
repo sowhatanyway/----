@@ -214,7 +214,7 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
         <div className="w-full max-w-[1080px] mx-auto grid grid-cols-1 min-[601px]:grid-cols-12 gap-6 min-[601px]:gap-7 min-[1025px]:gap-10 items-center">
           {/* 1. Title & Editorial Narrative (Mobile 1st, Tablet/PC Left-Top) */}
           <div className="order-1 min-[601px]:order-none min-[601px]:col-span-6 min-[1025px]:col-span-5 min-[601px]:col-start-1 min-[601px]:row-start-1 min-[601px]:self-end text-center min-[601px]:text-left z-20">
-            <p className="text-[11px] min-[601px]:text-xs tracking-[0.22em] text-[#171717]/60 uppercase mb-2 font-mono">
+            <p className="text-xs tracking-[0.22em] text-[#171717]/60 uppercase mb-2 font-mono">
               Interactive Spray Experience
             </p>
             <h1 className="font-serif text-[28px] min-[601px]:text-[34px] min-[1025px]:text-[44px] text-[#171717] font-light tracking-tight leading-[1.18] mb-3 break-keep text-pretty">
@@ -274,19 +274,19 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
               </div>
 
               {/* 35mm Film Metadata Borders */}
-              <div className="absolute top-3 left-4 right-4 flex justify-between z-20 pointer-events-none opacity-45">
-                <span className="text-[10px] font-mono tracking-widest text-[#171717]">
-                  TAMBURINS 35MM REEL 04
+              <div className="absolute top-3 left-4 right-4 flex justify-between gap-2 z-20 pointer-events-none opacity-50">
+                <span className="text-xs font-mono tracking-wider text-[#171717] truncate">
+                  TAMBURINS REEL 04
                 </span>
-                <span className="text-[10px] font-mono tracking-widest text-[#171717] tabular-nums">
+                <span className="text-xs font-mono tracking-wider text-[#171717] tabular-nums shrink-0">
                   {timecode}
                 </span>
               </div>
-              <div className="absolute bottom-3 left-4 right-4 flex justify-between z-20 pointer-events-none opacity-45">
-                <span className="text-[10px] font-mono tracking-widest text-[#171717]">
-                  COLORED MIST INTERACTION
+              <div className="absolute bottom-3 left-4 right-4 flex justify-between gap-2 z-20 pointer-events-none opacity-50">
+                <span className="text-xs font-mono tracking-wider text-[#171717] truncate">
+                  COLORED MIST
                 </span>
-                <span className="text-[10px] font-mono tracking-widest text-[#171717] tabular-nums">
+                <span className="text-xs font-mono tracking-wider text-[#171717] tabular-nums shrink-0">
                   FPS 60.0
                 </span>
               </div>
@@ -298,11 +298,11 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
             <div
               role="radiogroup"
               aria-label="향수 컬러 선택"
-              className="relative inline-flex flex-nowrap items-center gap-5 min-[601px]:gap-6 py-1"
+              className="relative inline-flex flex-nowrap items-center gap-4 min-[601px]:gap-6 py-1"
             >
               <span
                 aria-hidden="true"
-                className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-px bg-black/15 pointer-events-none"
+                className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-px bg-black/15 pointer-events-none"
               />
               {(['chamo', 'pumkini', 'evening', 'metal'] as ScentKey[]).map((key) => {
                 const item = SCENT_CONFIGS[key];
@@ -316,7 +316,7 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
                     aria-label={`${item.name} (${item.koreanName})`}
                     onClick={() => handleCircleSelect(key)}
                     style={{ backgroundColor: item.color }}
-                    className={`relative z-10 w-9 h-9 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/15 transition-all duration-200 cursor-pointer shrink-0 ${
+                    className={`relative z-10 w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/15 transition-all duration-200 cursor-pointer shrink-0 ${
                       isActive
                         ? 'ring-2 ring-[#171717] ring-offset-2 ring-offset-[#F5F4EF] scale-110 shadow-md'
                         : 'hover:scale-105 opacity-90 hover:opacity-100 shadow-xs'
@@ -339,7 +339,7 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
                       ({revealedScent.koreanName})
                     </span>
                   </div>
-                  <p className="text-[11px] font-mono text-[#171717]/55 break-keep">
+                  <p className="text-xs font-mono text-[#171717]/60 break-keep">
                     {revealedScent.topNotes} · {revealedScent.baseNotes}
                   </p>
                 </div>

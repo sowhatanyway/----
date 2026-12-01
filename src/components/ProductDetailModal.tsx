@@ -111,7 +111,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="모달 닫기"
-          className="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-white/90 border border-black/15 flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-white transition-colors cursor-pointer shadow-sm"
+          className="sticky top-4 float-right mr-4 mt-4 z-20 w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full bg-white/90 border border-black/15 flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-white transition-colors cursor-pointer shadow-sm"
         >
           <X className="w-4 h-4" />
         </button>
@@ -183,7 +183,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="w-9 h-9 flex items-center justify-center text-sm hover:bg-black/5 rounded-l-full cursor-pointer"
+                    className="w-10 h-10 flex items-center justify-center text-sm hover:bg-black/5 rounded-l-full cursor-pointer"
                     aria-label="수량 감소"
                   >
                     −
@@ -194,7 +194,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="w-9 h-9 flex items-center justify-center text-sm hover:bg-black/5 rounded-r-full cursor-pointer"
+                    className="w-10 h-10 flex items-center justify-center text-sm hover:bg-black/5 rounded-r-full cursor-pointer"
                     aria-label="수량 증가"
                   >
                     +
@@ -221,7 +221,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClose();
                     onSelectAndSpray(product.scentKey!);
                   }}
-                  className="w-full min-h-[40px] py-2.5 px-4 border border-black/20 text-[#171717] text-xs tracking-wider rounded-full hover:border-[#171717] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full min-h-[44px] py-2.5 px-4 border border-black/20 text-[#171717] text-xs tracking-wider rounded-full hover:border-[#171717] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
                   <span>상단 히어로에서 미스트 분사하기</span>
@@ -234,11 +234,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="lg:col-span-7 lg:border-l lg:border-black/10 lg:pl-8 space-y-6">
             <div className="flex items-center justify-between border-b border-black/10 pb-4">
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-widest text-[#171717]/55 block">
-                  Customer Reviews
+                <span className="text-xs font-mono uppercase tracking-widest text-[#171717]/60 block">
+                  Sample Reviews · 예시 후기 포함
                 </span>
                 <h4 className="font-serif text-2xl text-[#171717]">
-                  실제 구매 · 시향 후기
+                  시향 후기 (예시 포함)
                 </h4>
               </div>
               <div className="text-right tabular-nums">
@@ -257,16 +257,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               onSubmit={handleReviewSubmit}
               className="bg-[#EFECE6]/90 border border-black/10 rounded-2xl p-5 space-y-4"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-medium text-[#171717]">이 제품에 후기 남기기</span>
-                <div className="flex items-center gap-1" role="radiogroup" aria-label="별점 선택">
+                <div className="flex items-center gap-0.5" role="radiogroup" aria-label="별점 선택">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setRating(star)}
                       aria-label={`${star}점`}
-                      className="p-0.5 cursor-pointer transition-transform hover:scale-110"
+                      className="w-9 h-9 flex items-center justify-center rounded-full cursor-pointer transition-transform hover:scale-110"
                     >
                       <Star
                         className={`w-4 h-4 ${
@@ -326,7 +326,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#171717] text-white text-xs font-medium tracking-wider rounded-full hover:bg-black transition-colors cursor-pointer"
+                  className="min-h-[44px] px-5 py-2.5 bg-[#171717] text-white text-xs font-medium tracking-wider rounded-full hover:bg-black transition-colors cursor-pointer"
                 >
                   후기 등록하기
                 </button>
@@ -342,22 +342,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               ) : (
                 productReviews.map((rev) => {
                   const isHelpful = helpfulIds.includes(rev.id);
+                  const isSample = /^rev-[1-6]$/.test(rev.id);
                   return (
                     <div
                       key={rev.id}
                       className="p-4 rounded-2xl bg-white/75 border border-black/8 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-xs">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
                           <span className="font-semibold text-[#171717]">{rev.authorName}</span>
                           <span className="text-[#171717]/35">·</span>
                           <span className="font-mono text-[#171717]/60">{rev.scentTag}</span>
+                          {isSample && (
+                            <>
+                              <span className="text-[#171717]/35">·</span>
+                              <span className="text-xs font-mono text-[#171717]/75 bg-[#EFECE6] px-1.5 py-0.5 rounded">
+                                예시 후기
+                              </span>
+                            </>
+                          )}
                         </div>
-                        <div className="flex items-center gap-0.5">
+                        <div className="flex items-center gap-0.5 shrink-0">
                           {[1, 2, 3, 4, 5].map((s) => (
                             <Star
                               key={s}
-                              className={`w-3 h-3 ${
+                              className={`w-3.5 h-3.5 ${
                                 s <= rev.rating
                                   ? 'fill-[#D4AF37] text-[#D4AF37]'
                                   : 'text-black/15'
@@ -371,16 +380,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         {rev.comment}
                       </p>
 
-                      <div className="flex items-center justify-between pt-1 text-[11px] font-mono text-[#171717]/50">
+                      <div className="flex items-center justify-between pt-1 text-xs font-mono text-[#171717]/55">
                         <span>{rev.createdAt}</span>
                         <button
                           type="button"
                           onClick={() => onToggleHelpful(rev.id)}
-                          className={`inline-flex items-center gap-1 cursor-pointer transition-colors tabular-nums ${
+                          className={`min-h-[40px] min-[601px]:min-h-0 px-2 inline-flex items-center gap-1 cursor-pointer transition-colors tabular-nums ${
                             isHelpful ? 'text-[#171717] font-semibold' : 'hover:text-[#171717]'
                           }`}
                         >
-                          <ThumbsUp className="w-3 h-3" />
+                          <ThumbsUp className="w-3.5 h-3.5" />
                           <span>도움이 돼요 ({rev.helpfulCount})</span>
                         </button>
                       </div>

@@ -20,7 +20,8 @@ import {
   ShoppingBag,
   Shirt,
   User,
-  Palette
+  Palette,
+  ShieldCheck
 } from 'lucide-react';
 
 interface AiFaceMatcherSectionProps {
@@ -298,7 +299,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
   return (
     <section id="ai-face-matcher" className="py-20 min-[601px]:py-24 px-4 min-[601px]:px-6 min-[1025px]:px-4 max-w-[1080px] mx-auto border-t border-black/10">
       <div className="text-center mb-10">
-        <span className="text-[11px] min-[601px]:text-xs tracking-[0.22em] text-[#171717]/60 uppercase block mb-2 font-mono">
+        <span className="text-xs tracking-[0.22em] text-[#171717]/60 uppercase block mb-2 font-mono">
           Visual Aura &amp; Style Analytics
         </span>
         <h2 className="font-serif text-[26px] min-[601px]:text-4xl min-[1025px]:text-5xl text-[#171717] font-light leading-[1.18] break-keep text-pretty">
@@ -314,7 +315,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
           <button
             type="button"
             onClick={() => handleModeSwitch('face')}
-            className={`px-3 min-[601px]:px-5 py-2 rounded-full text-[11px] min-[601px]:text-xs font-medium transition-all cursor-pointer flex items-center gap-1 min-[601px]:gap-1.5 whitespace-nowrap ${
+            className={`min-h-[44px] min-[601px]:min-h-[38px] px-3 min-[601px]:px-5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1 min-[601px]:gap-1.5 whitespace-nowrap ${
               mode === 'face'
                 ? 'bg-[#171717] text-white shadow-sm'
                 : 'text-[#171717]/70 hover:text-[#171717]'
@@ -326,14 +327,14 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
           <button
             type="button"
             onClick={() => handleModeSwitch('outfit')}
-            className={`px-3 min-[601px]:px-5 py-2 rounded-full text-[11px] min-[601px]:text-xs font-medium transition-all cursor-pointer flex items-center gap-1 min-[601px]:gap-1.5 whitespace-nowrap ${
+            className={`min-h-[44px] min-[601px]:min-h-[38px] px-3 min-[601px]:px-5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1 min-[601px]:gap-1.5 whitespace-nowrap ${
               mode === 'outfit'
                 ? 'bg-[#171717] text-white shadow-sm'
                 : 'text-[#171717]/70 hover:text-[#171717]'
             }`}
           >
             <Shirt className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-            <span>Outfit Look · 옷 코디 매칭</span>
+            <span>Outfit Look · 옷 코디</span>
           </button>
         </div>
       </div>
@@ -404,7 +405,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                   {isScanning && (
                     <>
                       <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent shadow-[0_0_15px_#D4AF37] animate-laser pointer-events-none" />
-                      <div className="absolute top-4 left-4 right-4 bg-black/80 backdrop-blur-md text-white text-[11px] font-mono py-1.5 px-3.5 rounded-full flex items-center justify-between shadow-lg">
+                      <div className="absolute top-4 left-4 right-4 bg-black/80 backdrop-blur-md text-white text-xs font-mono py-1.5 px-3.5 rounded-full flex items-center justify-between shadow-lg">
                         <span>{scanStatusText}</span>
                         <span className="tabular-nums">{scanProgress}%</span>
                       </div>
@@ -419,35 +420,48 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                 <button
                   type="button"
                   onClick={triggerFileInput}
-                  className="px-3 py-1.5 text-xs font-mono tracking-wider bg-white/90 border border-black/20 hover:border-black rounded-full text-[#171717] transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+                  className="min-h-[44px] min-[601px]:min-h-[36px] px-3.5 py-2 text-xs font-mono tracking-wider bg-white/90 border border-black/20 hover:border-black rounded-full text-[#171717] transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
-                  <Camera className="w-3 h-3 text-[#D4AF37]" />
+                  <Camera className="w-3.5 h-3.5 text-[#D4AF37]" />
                   <span>사진 변경</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleReanalyzeCurrent}
-                  className="px-3 py-1.5 text-xs font-mono tracking-wider bg-white/90 border border-black/20 hover:border-black rounded-full text-[#171717] transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+                  className="min-h-[44px] min-[601px]:min-h-[36px] px-3.5 py-2 text-xs font-mono tracking-wider bg-white/90 border border-black/20 hover:border-black rounded-full text-[#171717] transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
-                  <RefreshCw className="w-3 h-3 text-[#171717]/70" />
+                  <RefreshCw className="w-3.5 h-3.5 text-[#171717]/70" />
                   <span>다시 분석</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleResetPhoto}
-                  className="px-3 py-1.5 text-xs font-mono tracking-wider bg-white/60 border border-black/15 hover:border-black/40 rounded-full text-[#171717]/60 hover:text-[#171717] transition-all cursor-pointer"
+                  className="min-h-[44px] min-[601px]:min-h-[36px] px-3.5 py-2 text-xs font-mono tracking-wider bg-white/60 border border-black/15 hover:border-black/40 rounded-full text-[#171717]/70 hover:text-[#171717] transition-all cursor-pointer"
                 >
                   초기화
                 </button>
               </div>
             )}
 
+            {/* Privacy & Local-Only Photo Handling Notice */}
+            <div className="w-full mt-4 p-3.5 rounded-2xl bg-white/75 border border-black/10 flex items-start gap-2.5 text-left">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+              <div className="text-xs text-[#171717]/75 leading-relaxed break-keep text-pretty">
+                <strong className="font-semibold text-[#171717] block mb-0.5">
+                  사진 전송 및 개인정보 보호 안내
+                </strong>
+                업로드하신 얼굴·옷 사진은 <strong>외부 서버나 외부 AI API로 전혀 전송되지 않으며</strong>,{' '}
+                사용 중인 브라우저 메모리 내에서만 일회성 색상·무드 분석에 활용됩니다.{' '}
+                별도로 저장되지 않고 &lsquo;초기화&rsquo; 또는 페이지 종료 시 즉시 파기됩니다.
+              </div>
+            </div>
+
             {/* Quick Sample Photos for Instant Testing */}
             <div className="w-full mt-4">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-[#171717]/50 block mb-2 text-center min-[601px]:text-left leading-snug break-keep">
+              <span className="text-xs uppercase font-mono tracking-wider text-[#171717]/55 block mb-2 text-center min-[601px]:text-left leading-snug break-keep">
                 {mode === 'outfit'
-                  ? 'Sample Editorial Outfits (코디 스타일 예시 룩)'
-                  : 'Sample Sculptural AI Auras (실존 인물 무관 조형 AI 모델)'}
+                  ? 'Sample Outfits (코디 스타일 예시 룩)'
+                  : 'Sample Sculptural Auras (실존 인물 무관 조형 모델)'}
               </span>
               <div className="grid grid-cols-2 min-[1025px]:grid-cols-4 gap-2">
                 {presets.map((preset) => (
@@ -455,7 +469,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                     key={preset.name}
                     type="button"
                     onClick={() => startAnalysis(preset.url, preset.key, mode)}
-                    className="group relative h-16 rounded-xl overflow-hidden border border-black/15 hover:border-[#171717] transition-all cursor-pointer focus:outline-none"
+                    className="group relative h-16 min-h-[64px] rounded-xl overflow-hidden border border-black/15 hover:border-[#171717] transition-all cursor-pointer focus:outline-none"
                     title={preset.label}
                   >
                     <img
@@ -464,8 +478,8 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-end p-1.5">
-                      <span className="text-[10px] text-white font-medium w-full text-center leading-tight">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-1.5">
+                      <span className="text-xs text-white font-medium w-full text-center leading-tight truncate">
                         {preset.name}
                       </span>
                     </div>
@@ -493,7 +507,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
               activeScent && (
                 <div className="space-y-5">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-[#171717]/60 uppercase mb-1">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-mono tracking-widest text-[#171717]/60 uppercase mb-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                       <span>
                         {mode === 'outfit'
@@ -515,7 +529,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                             {koTitle}
                           </h4>
                           {enSub && (
-                            <span className="block text-[11px] font-mono text-[#171717]/55 mt-0.5">
+                            <span className="block text-xs font-mono text-[#171717]/55 mt-0.5">
                               {enSub}
                             </span>
                           )}
@@ -527,12 +541,12 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                   {/* Extracted Outfit Color Palette Swatches (Outfit Mode) */}
                   {mode === 'outfit' && outfitPalette.length > 0 && (
                     <div className="p-3.5 rounded-2xl bg-white/75 border border-black/10 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                      <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
                         <span className="flex items-center gap-1.5 font-mono uppercase tracking-wider text-[#171717]/65">
                           <Palette className="w-3.5 h-3.5 text-[#D4AF37]" />
                           <span>Detected Outfit Palette</span>
                         </span>
-                        <span className="text-[#171717]/65 text-[11px] break-keep">
+                        <span className="text-[#171717]/65 text-xs break-keep">
                           {outfitSummary}
                         </span>
                       </div>
@@ -546,7 +560,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                               className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
                               style={{ backgroundColor: hex }}
                             />
-                            <span className="text-[10px] font-mono tabular-nums text-[#171717]/80">
+                            <span className="text-xs font-mono tabular-nums text-[#171717]/80">
                               {hex}
                             </span>
                           </div>
@@ -625,7 +639,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono tracking-widest text-[#171717]/50 uppercase">
+                      <span className="text-xs font-mono tracking-widest text-[#171717]/55 uppercase">
                         {mode === 'outfit' ? 'Best Outfit Pairing' : 'Best Matched Perfume'}
                       </span>
                       <h5 className="font-serif text-lg min-[601px]:text-xl font-bold text-[#171717] leading-snug break-keep">
@@ -643,7 +657,7 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                         {activeProfile.description}
                       </p>
                       {activeOutfitExtra?.stylingTip && (
-                        <p className="text-[11px] text-[#171717]/65 mt-1.5 pt-1.5 border-t border-black/8 break-keep">
+                        <p className="text-xs text-[#171717]/70 mt-1.5 pt-1.5 border-t border-black/8 break-keep">
                           <strong className="font-medium text-[#171717]">Tip:</strong>{' '}
                           {activeOutfitExtra.stylingTip}
                         </p>
@@ -656,18 +670,18 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
                       <button
                         type="button"
                         onClick={() => onAddToCart(matchedProduct.id)}
-                        className="py-3.5 px-4 bg-[#171717] text-white text-xs tracking-wider uppercase rounded-full hover:bg-black transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                        className="min-h-[44px] py-3.5 px-4 bg-[#171717] text-white text-xs tracking-wider uppercase rounded-full hover:bg-black transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                       >
-                        <ShoppingBag className="w-3.5 h-3.5" />
+                        <ShoppingBag className="w-4 h-4" />
                         <span>장바구니 담기</span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => onSelectAndSpray(selectedProfileKey)}
-                      className="py-3.5 px-4 border border-[#171717] text-[#171717] text-xs tracking-wider uppercase rounded-full hover:bg-[#171717] hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                      className="min-h-[44px] py-3.5 px-4 border border-[#171717] text-[#171717] text-xs tracking-wider uppercase rounded-full hover:bg-[#171717] hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                       <span>미스트 분사하기</span>
                     </button>
                   </div>

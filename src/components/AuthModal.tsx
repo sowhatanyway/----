@@ -183,7 +183,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Modal Header */}
         <div className="px-6 py-5 border-b border-black/10 flex items-center justify-between bg-[#EFECE6]/70">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#171717]/55 block">
+            <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#171717]/55 block">
               TAMBURINS Member
             </span>
             <h2 className="font-serif text-2xl text-[#171717] font-medium">
@@ -199,7 +199,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="창 닫기"
-            className="w-9 h-9 rounded-full border border-black/15 bg-white/80 flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-white transition-colors cursor-pointer"
+            className="w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/15 bg-white/80 flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -226,7 +226,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
 
                 <div className="text-right shrink-0 tabular-nums">
-                  <span className="text-[10px] font-mono text-[#171717]/50 block">가입일</span>
+                  <span className="text-xs font-mono text-[#171717]/55 block">가입일</span>
                   <span className="text-xs font-mono text-[#171717]/80">
                     {currentUser.createdAt}
                   </span>
@@ -235,11 +235,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3 text-center tabular-nums">
                 <div className="p-3 rounded-xl bg-white/80 border border-black/8">
-                  <span className="text-[11px] font-mono text-[#171717]/55 block">회원 등급</span>
+                  <span className="text-xs font-mono text-[#171717]/60 block">회원 등급</span>
                   <span className="text-sm font-medium text-[#171717]">SIGNATURE</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white/80 border border-black/8">
-                  <span className="text-[11px] font-mono text-[#171717]/55 block">누적 주문</span>
+                  <span className="text-xs font-mono text-[#171717]/60 block">누적 주문</span>
                   <span className="text-sm font-medium text-[#171717]">{orderCount}건</span>
                 </div>
               </div>
@@ -250,19 +250,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                  <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                     성함
                   </label>
                   <input
                     type="text"
                     value={profileName}
                     onChange={(e) => setProfileName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                  <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                     연락처
                   </label>
                   <div className="relative">
@@ -272,13 +272,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       value={profilePhone}
                       onChange={(e) => setProfilePhone(e.target.value)}
                       placeholder="010-1234-5678"
-                      className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                      className="w-full min-h-[44px] pl-9 pr-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                  <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                     기본 배송지
                   </label>
                   <div className="relative">
@@ -288,7 +288,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       value={profileAddress}
                       onChange={(e) => setProfileAddress(e.target.value)}
                       placeholder="서울시 강남구 압구정로 ..."
-                      className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                      className="w-full min-h-[44px] pl-9 pr-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                     />
                   </div>
                 </div>
@@ -304,7 +304,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="flex items-center gap-2.5 pt-1">
                   <button
                     type="submit"
-                    className="flex-1 py-2.5 bg-[#171717] text-white text-xs font-medium tracking-wider rounded-full hover:bg-black transition-colors cursor-pointer"
+                    className="min-h-[44px] flex-1 py-2.5 bg-[#171717] text-white text-xs font-medium tracking-wider rounded-full hover:bg-black transition-colors cursor-pointer"
                   >
                     정보 저장하기
                   </button>
@@ -314,7 +314,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       onLogout();
                       onClose();
                     }}
-                    className="px-4 py-2.5 border border-black/20 bg-white/80 text-[#171717] text-xs font-medium rounded-full hover:border-[#171717] transition-colors cursor-pointer flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2.5 border border-black/20 bg-white/80 text-[#171717] text-xs font-medium rounded-full hover:border-[#171717] transition-colors cursor-pointer flex items-center gap-1.5"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>로그아웃</span>
@@ -332,7 +332,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setTab('login');
                     setErrorMsg('');
                   }}
-                  className={`py-2 text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                  className={`min-h-[42px] py-2 text-xs font-medium rounded-full transition-colors cursor-pointer ${
                     tab === 'login'
                       ? 'bg-[#171717] text-white shadow-xs'
                       : 'text-[#171717]/70 hover:text-[#171717]'
@@ -346,7 +346,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setTab('signup');
                     setErrorMsg('');
                   }}
-                  className={`py-2 text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                  className={`min-h-[42px] py-2 text-xs font-medium rounded-full transition-colors cursor-pointer ${
                     tab === 'signup'
                       ? 'bg-[#171717] text-white shadow-xs'
                       : 'text-[#171717]/70 hover:text-[#171717]'
@@ -359,7 +359,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {tab === 'login' ? (
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                    <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                       이메일
                     </label>
                     <div className="relative">
@@ -370,13 +370,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         onChange={(e) => setLoginEmail(e.target.value)}
                         placeholder="example@tamburins.com"
                         autoComplete="email"
-                        className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                        className="w-full min-h-[44px] pl-9 pr-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                    <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                       비밀번호
                     </label>
                     <div className="relative">
@@ -387,13 +387,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         onChange={(e) => setLoginPassword(e.target.value)}
                         placeholder="6자 이상 입력"
                         autoComplete="current-password"
-                        className="w-full pl-9 pr-10 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                        className="w-full min-h-[44px] pl-9 pr-11 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowLoginPw((v) => !v)}
                         aria-label={showLoginPw ? '비밀번호 숨기기' : '비밀번호 보기'}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#171717]/45 hover:text-[#171717] cursor-pointer"
+                        className="w-10 h-10 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-[#171717]/45 hover:text-[#171717] cursor-pointer"
                       >
                         {showLoginPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -410,7 +410,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     {isSubmitting ? '로그인 중...' : '로그인하기'}
                   </button>
 
-                  <p className="text-[11px] text-center text-[#171717]/55 break-keep">
+                  <p className="text-xs text-center text-[#171717]/60 break-keep">
                     아직 회원이 아니신가요?{' '}
                     <button
                       type="button"
@@ -418,7 +418,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         setTab('signup');
                         setErrorMsg('');
                       }}
-                      className="underline text-[#171717] font-medium cursor-pointer"
+                      className="min-h-[40px] inline-flex items-center px-1 underline text-[#171717] font-medium cursor-pointer"
                     >
                       간편 회원가입
                     </button>
@@ -427,7 +427,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               ) : (
                 <form onSubmit={handleSignupSubmit} className="space-y-3.5">
                   <div>
-                    <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                    <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                       성함 *
                     </label>
                     <input
@@ -436,12 +436,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       onChange={(e) => setSignupName(e.target.value)}
                       placeholder="홍길동"
                       autoComplete="name"
-                      className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                    <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                       이메일 *
                     </label>
                     <input
@@ -450,13 +450,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       onChange={(e) => setSignupEmail(e.target.value)}
                       placeholder="example@tamburins.com"
                       autoComplete="email"
-                      className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                      <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                         비밀번호 *
                       </label>
                       <div className="relative">
@@ -466,25 +466,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           onChange={(e) => setSignupPassword(e.target.value)}
                           placeholder="6자 이상"
                           autoComplete="new-password"
-                          className="w-full pl-3.5 pr-9 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                          className="w-full min-h-[44px] pl-3.5 pr-10 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                         />
                         <button
                           type="button"
                           onClick={() => setShowSignupPw((v) => !v)}
                           aria-label={showSignupPw ? '비밀번호 숨기기' : '비밀번호 보기'}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#171717]/45 hover:text-[#171717] cursor-pointer"
+                          className="w-10 h-10 flex items-center justify-center absolute right-0.5 top-1/2 -translate-y-1/2 text-[#171717]/45 hover:text-[#171717] cursor-pointer"
                         >
                           {showSignupPw ? (
-                            <EyeOff className="w-3.5 h-3.5" />
+                            <EyeOff className="w-4 h-4" />
                           ) : (
-                            <Eye className="w-3.5 h-3.5" />
+                            <Eye className="w-4 h-4" />
                           )}
                         </button>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                      <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                         비밀번호 확인 *
                       </label>
                       <input
@@ -493,13 +493,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         onChange={(e) => setSignupConfirm(e.target.value)}
                         placeholder="다시 입력"
                         autoComplete="new-password"
-                        className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                    <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                       연락처 (선택)
                     </label>
                     <input
@@ -507,12 +507,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       value={signupPhone}
                       onChange={(e) => setSignupPhone(e.target.value)}
                       placeholder="010-1234-5678"
-                      className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                    <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                       기본 배송지 (선택)
                     </label>
                     <input
@@ -520,18 +520,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       value={signupAddress}
                       onChange={(e) => setSignupAddress(e.target.value)}
                       placeholder="서울시 강남구 압구정로 ... 상세주소"
-                      className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                     />
                   </div>
 
-                  <label className="flex items-start gap-2 pt-1 cursor-pointer select-none">
+                  <label className="flex items-start gap-2.5 py-1 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={agreeTerms}
                       onChange={(e) => setAgreeTerms(e.target.checked)}
-                      className="mt-0.5 accent-[#171717] cursor-pointer"
+                      className="mt-0.5 w-4 h-4 accent-[#171717] cursor-pointer shrink-0"
                     />
-                    <span className="text-[11px] text-[#171717]/75 leading-snug break-keep">
+                    <span className="text-xs text-[#171717]/75 leading-snug break-keep">
                       [필수] 서비스 이용약관 및 개인정보 처리방침에 동의합니다. (브라우저 로컬 저장소에 안전하게 보관됩니다)
                     </span>
                   </label>

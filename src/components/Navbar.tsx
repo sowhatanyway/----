@@ -52,10 +52,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={item.href}
               className="group flex flex-col items-center leading-tight hover:text-[#171717] transition-colors whitespace-nowrap shrink-0 py-0.5"
             >
-              <span className="text-[12px] font-medium tracking-tight group-hover:underline underline-offset-4 whitespace-nowrap">
+              <span className="text-[13px] font-medium tracking-tight group-hover:underline underline-offset-4 whitespace-nowrap">
                 {item.ko}
               </span>
-              <span className="text-[9px] font-mono uppercase tracking-[0.12em] text-[#171717]/45 group-hover:text-[#171717]/70 whitespace-nowrap">
+              <span className="text-xs font-mono uppercase tracking-[0.08em] text-[#171717]/45 group-hover:text-[#171717]/70 whitespace-nowrap">
                 {item.en}
               </span>
             </a>
@@ -63,13 +63,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Zone 3: Icon-Only Controls (Sound, Account, Shopping Bag) + Hamburger Trigger */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 min-[601px]:gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? '사운드 끄기' : '사운드 켜기'}
             title={soundEnabled ? '사운드 켜짐' : '음소거'}
-            className="w-9 h-9 rounded-full border border-black/20 flex items-center justify-center hover:border-[#171717] transition-colors cursor-pointer bg-white/60 shrink-0"
+            className="w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/20 flex items-center justify-center hover:border-[#171717] transition-colors cursor-pointer bg-white/60 shrink-0"
           >
             {soundEnabled ? (
               <Volume2 className="w-4 h-4 text-[#D4AF37]" />
@@ -83,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenAuth}
             aria-label={currentUser ? `${currentUser.name}님 계정 관리` : '로그인 및 회원가입'}
             title={currentUser ? `${currentUser.name}님 계정` : '로그인 / 회원가입'}
-            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+            className={`w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
               currentUser
                 ? 'border-[#171717] bg-white text-[#171717]'
                 : 'border-black/20 bg-white/60 text-[#171717]/85 hover:border-[#171717]'
@@ -97,11 +97,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenCart}
             aria-label={`쇼핑백 (${cartCount}개)`}
             title={`쇼핑백 (${cartCount})`}
-            className="relative w-9 h-9 rounded-full bg-[#171717] text-white hover:bg-black transition-colors cursor-pointer flex items-center justify-center shrink-0 shadow-sm"
+            className="relative w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full bg-[#171717] text-white hover:bg-black transition-colors cursor-pointer flex items-center justify-center shrink-0 shadow-sm"
           >
             <ShoppingBag className="w-4 h-4" />
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#D4AF37] text-[#171717] font-mono tabular-nums text-[10px] font-bold flex items-center justify-center border border-[#F5F4EF]">
+              <span className="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-[#D4AF37] text-[#171717] font-mono tabular-nums text-xs font-bold flex items-center justify-center border border-[#F5F4EF]">
                 {cartCount}
               </span>
             )}
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="섹션 메뉴 열기"
             aria-expanded={mobileMenuOpen}
-            className="min-[1025px]:hidden flex items-center justify-center w-9 h-9 rounded-full border border-black/15 bg-white/70 text-[#171717] hover:border-black transition-colors cursor-pointer shrink-0"
+            className="min-[1025px]:hidden flex items-center justify-center w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/15 bg-white/70 text-[#171717] hover:border-black transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -130,10 +130,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex flex-col px-3 py-2 rounded-xl bg-white/75 border border-black/8 hover:border-black/30 transition-colors"
+              className="min-h-[48px] flex flex-col justify-center px-3 py-2.5 rounded-xl bg-white/75 border border-black/8 hover:border-black/30 transition-colors"
             >
               <span className="text-xs font-medium text-[#171717]">{item.ko}</span>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#171717]/50">
+              <span className="text-xs font-mono uppercase tracking-wide text-[#171717]/50">
                 {item.en}
               </span>
             </a>
@@ -144,12 +144,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               setMobileMenuOpen(false);
               onOpenAuth();
             }}
-            className="flex flex-col text-left px-3 py-2 rounded-xl bg-[#EFECE6] border border-black/10 hover:border-black/30 transition-colors cursor-pointer col-span-2 min-[601px]:col-span-3"
+            className="min-h-[48px] flex flex-col justify-center text-left px-3 py-2.5 rounded-xl bg-[#EFECE6] border border-black/10 hover:border-black/30 transition-colors cursor-pointer col-span-2 min-[601px]:col-span-3"
           >
             <span className="text-xs font-medium text-[#171717]">
               {currentUser ? `${currentUser.name}님 계정 관리 · 로그아웃` : '로그인 / 회원가입'}
             </span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#171717]/50">
+            <span className="text-xs font-mono uppercase tracking-wide text-[#171717]/50">
               {currentUser ? currentUser.email : 'Member Account'}
             </span>
           </button>

@@ -89,7 +89,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
     <section id="scent-finder" className="py-20 min-[601px]:py-24 px-4 min-[601px]:px-6 min-[1025px]:px-4 bg-[#EFECE6]/60 border-t border-black/5">
       <div className="max-w-[1080px] mx-auto">
         <div className="text-center mb-10 min-[601px]:mb-12">
-          <span className="text-[11px] min-[601px]:text-xs tracking-[0.25em] text-[#171717]/60 uppercase block mb-2 font-mono">
+          <span className="text-xs tracking-[0.25em] text-[#171717]/60 uppercase block mb-2 font-mono">
             Interactive Quiz
           </span>
           <h2 className="text-[#171717] font-light leading-tight">
@@ -109,15 +109,15 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
           {!isCompleted ? (
             <>
               {/* Step Header with Arrow Navigation */}
-              <div className="flex justify-between items-center mb-7 border-b border-black/10 pb-4 gap-3">
-                <div className="flex items-center gap-2">
+              <div className="flex justify-between items-center mb-7 border-b border-black/10 pb-4 gap-2">
+                <div className="flex items-center gap-1.5 min-[601px]:gap-2">
                   <button
                     type="button"
                     onClick={handlePrevStep}
                     disabled={currentStep === 1}
                     aria-label="이전 질문"
                     title="이전 질문"
-                    className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                    className={`w-11 h-11 min-[601px]:w-9 min-[601px]:h-9 rounded-full border flex items-center justify-center transition-colors ${
                       currentStep === 1
                         ? 'border-black/10 text-black/25 cursor-not-allowed'
                         : 'border-black/20 text-[#171717] hover:bg-[#171717] hover:text-white cursor-pointer'
@@ -125,7 +125,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="text-xs font-mono tracking-widest uppercase text-[#171717]/70 tabular-nums whitespace-nowrap">
+                  <span className="text-xs font-mono tracking-wider uppercase text-[#171717]/75 tabular-nums whitespace-nowrap px-0.5">
                     STEP {currentStep} / {totalSteps}
                   </span>
                   <button
@@ -134,7 +134,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                     disabled={currentStep === totalSteps && answeredCount === 0}
                     aria-label="다음 질문"
                     title={currentStep < totalSteps ? '다음 질문으로 건너뛰기' : '결과 보기'}
-                    className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                    className={`w-11 h-11 min-[601px]:w-9 min-[601px]:h-9 rounded-full border flex items-center justify-center transition-colors ${
                       currentStep === totalSteps && answeredCount === 0
                         ? 'border-black/10 text-black/25 cursor-not-allowed'
                         : 'border-black/20 text-[#171717] hover:bg-[#171717] hover:text-white cursor-pointer'
@@ -145,7 +145,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                 </div>
 
                 {/* Clickable Step Indicators */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 min-[601px]:gap-1.5">
                   {[1, 2, 3].map((step) => {
                     const isCurrent = currentStep === step;
                     const isAnswered = Boolean(answers[step]);
@@ -155,15 +155,15 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                         type="button"
                         onClick={() => setCurrentStep(step)}
                         aria-label={`${step}번 질문으로 이동`}
-                        className={`w-6 h-6 rounded-full text-[10px] font-mono tabular-nums flex items-center justify-center transition-all cursor-pointer border ${
+                        className={`w-9 h-9 min-[601px]:w-8 min-[601px]:h-8 rounded-full text-xs font-mono tabular-nums flex items-center justify-center transition-all cursor-pointer border ${
                           isCurrent
                             ? 'bg-[#171717] text-white border-[#171717] scale-105'
                             : isAnswered
                               ? 'bg-[#D4AF37]/25 text-[#171717] border-[#D4AF37]/60'
-                              : 'bg-white/60 text-[#171717]/45 border-black/15 hover:border-black/40'
+                              : 'bg-white/60 text-[#171717]/55 border-black/15 hover:border-black/40'
                         }`}
                       >
-                        {isAnswered && !isCurrent ? <Check className="w-3 h-3" /> : step}
+                        {isAnswered && !isCurrent ? <Check className="w-3.5 h-3.5" /> : step}
                       </button>
                     );
                   })}
@@ -210,27 +210,27 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
               </div>
 
               {/* Bottom Navigation Footer */}
-              <div className="mt-7 pt-4 border-t border-black/8 flex items-center justify-between gap-3">
+              <div className="mt-7 pt-4 border-t border-black/8 flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={handlePrevStep}
                   disabled={currentStep === 1}
-                  className={`inline-flex items-center gap-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`min-h-[44px] px-2 inline-flex items-center gap-1 text-xs font-medium transition-colors whitespace-nowrap ${
                     currentStep === 1
                       ? 'text-black/25 cursor-not-allowed'
                       : 'text-[#171717]/75 hover:text-[#171717] cursor-pointer'
                   }`}
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <ChevronLeft className="w-4 h-4" />
                   <span>이전 선택</span>
                 </button>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                   {answeredCount > 0 && (
                     <button
                       type="button"
                       onClick={() => setIsCompleted(true)}
-                      className="px-4 py-1.5 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
+                      className="min-h-[44px] px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
                     >
                       결과 보기 ({answeredCount}/{totalSteps})
                     </button>
@@ -239,10 +239,10 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                     <button
                       type="button"
                       onClick={handleNextStep}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#171717] hover:opacity-75 transition-opacity cursor-pointer whitespace-nowrap"
+                      className="min-h-[44px] px-2 inline-flex items-center gap-1 text-xs font-medium text-[#171717] hover:opacity-75 transition-opacity cursor-pointer whitespace-nowrap"
                     >
                       <span>다음 선택</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      <ChevronRight className="w-4 h-4" />
                     </button>
                   )}
                 </div>
@@ -283,26 +283,26 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onAddToCart(matchedProduct.id)}
-                    className="px-6 py-3 bg-[#171717] text-white text-xs tracking-wider uppercase rounded-full hover:bg-black transition-all shadow-md cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                    className="min-h-[44px] px-6 py-3 bg-[#171717] text-white text-xs tracking-wider uppercase rounded-full hover:bg-black transition-all shadow-md cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                   >
-                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <ShoppingBag className="w-4 h-4" />
                     <span>장바구니 담기</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => onSelectAndSpray(bestScentKey)}
-                  className="px-6 py-3 border border-[#171717] text-[#171717] text-xs tracking-wider uppercase rounded-full hover:bg-[#171717] hover:text-white transition-all cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-6 py-3 border border-[#171717] text-[#171717] text-xs tracking-wider uppercase rounded-full hover:bg-[#171717] hover:text-white transition-all cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                   <span>상단에서 분사해보기</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-5 py-3 border border-black/20 text-[#171717]/80 text-xs tracking-wider uppercase rounded-full hover:bg-black/5 transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-5 py-3 border border-black/20 text-[#171717]/80 text-xs tracking-wider uppercase rounded-full hover:bg-black/5 transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-4 h-4" />
                   <span>다시 테스트</span>
                 </button>
               </div>

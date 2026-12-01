@@ -139,21 +139,21 @@ const StoreMarkerItem: React.FC<StoreMarkerItemProps> = ({
           <div className="p-1 text-[#171717] font-sans">
             <h5 className="font-serif text-sm font-bold leading-snug mb-1">{store.name}</h5>
             {store.address && (
-              <p className="text-[11px] text-[#171717]/75 leading-relaxed mb-1.5">
+              <p className="text-xs text-[#171717]/75 leading-relaxed mb-1.5">
                 {store.address}
               </p>
             )}
             {typeof store.rating === 'number' && (
-              <div className="flex items-center gap-1 text-[11px] font-mono text-[#171717]/80 mb-1.5 tabular-nums">
-                <Star className="w-3 h-3 fill-[#D4AF37] text-[#D4AF37]" />
+              <div className="flex items-center gap-1 text-xs font-mono text-[#171717]/80 mb-1.5 tabular-nums">
+                <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
                 <span>{store.rating.toFixed(1)}</span>
                 {typeof store.userRatingCount === 'number' && (
-                  <span className="text-[#171717]/50">({store.userRatingCount})</span>
+                  <span className="text-[#171717]/55">({store.userRatingCount})</span>
                 )}
               </div>
             )}
             {store.weekdayDescriptions && store.weekdayDescriptions.length > 0 && (
-              <p className="text-[10px] text-[#171717]/65 mb-2 line-clamp-2">
+              <p className="text-xs text-[#171717]/65 mb-2 line-clamp-2">
                 {store.weekdayDescriptions[0]}
               </p>
             )}
@@ -162,10 +162,10 @@ const StoreMarkerItem: React.FC<StoreMarkerItemProps> = ({
                 href={store.googleMapsURI}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#171717] underline underline-offset-2 hover:text-black"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#171717] underline underline-offset-2 hover:text-black"
               >
                 <span>Google 지도에서 경로 보기</span>
-                <ExternalLink className="w-3 h-3" />
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
@@ -193,6 +193,34 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const lastFetchedNonceRef = useRef<number>(-1);
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const container = mapContainerRef.current;
+    if (!container) return;
+
+    const ensureMapImagesAlt = () => {
+      const imgs = container.querySelectorAll('img');
+      imgs.forEach((img) => {
+        const currentAlt = img.getAttribute('alt');
+        if (!currentAlt || currentAlt.trim() === '') {
+          img.setAttribute('alt', 'Google 지도 안내 이미지');
+        }
+      });
+    };
+
+    ensureMapImagesAlt();
+    const observer = new MutationObserver(() => {
+      ensureMapImagesAlt();
+    });
+    observer.observe(container, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['src', 'alt']
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const runPlaceSearch = useCallback(
     async (rawQuery: string) => {
@@ -333,7 +361,7 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
               Google 검색 매장 목록
             </span>
           </div>
-          <span className="text-[11px] font-mono tabular-nums text-[#171717]/55 whitespace-nowrap">
+          <span className="text-xs font-mono tabular-nums text-[#171717]/55 whitespace-nowrap">
             {isLoading ? '검색 중...' : `${stores.length}곳`}
           </span>
         </div>
@@ -357,7 +385,7 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
               <button
                 type="button"
                 onClick={onResetToSeoul}
-                className="text-xs underline underline-offset-4 text-[#171717] cursor-pointer"
+                className="min-h-[44px] px-3 text-xs underline underline-offset-4 text-[#171717] cursor-pointer"
               >
                 서울 주요 매장으로 돌아가기
               </button>
@@ -388,8 +416,8 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
                       {store.name}
                     </h4>
                     {typeof store.rating === 'number' && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono tabular-nums text-[#171717]/75 shrink-0">
-                        <Star className="w-3 h-3 fill-[#D4AF37] text-[#D4AF37]" />
+                      <span className="inline-flex items-center gap-1 text-xs font-mono tabular-nums text-[#171717]/75 shrink-0">
+                        <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
                         {store.rating.toFixed(1)}
                       </span>
                     )}
@@ -401,16 +429,16 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
                   )}
 
                   {active && (store.phoneNumber || (store.weekdayDescriptions && store.weekdayDescriptions.length > 0)) && (
-                    <div className="mt-2.5 pt-2.5 border-t border-black/8 space-y-1 text-[11px] text-[#171717]/70">
+                    <div className="mt-2.5 pt-2.5 border-t border-black/8 space-y-1 text-xs text-[#171717]/70">
                       {store.phoneNumber && (
                         <div className="flex items-center gap-1.5 font-mono tabular-nums">
-                          <Phone className="w-3 h-3 text-[#171717]/50" />
+                          <Phone className="w-3.5 h-3.5 text-[#171717]/50" />
                           <span>{store.phoneNumber}</span>
                         </div>
                       )}
                       {store.weekdayDescriptions && store.weekdayDescriptions.length > 0 && (
                         <div className="flex items-start gap-1.5">
-                          <Clock className="w-3 h-3 text-[#171717]/50 mt-0.5 shrink-0" />
+                          <Clock className="w-3.5 h-3.5 text-[#171717]/50 mt-0.5 shrink-0" />
                           <span className="leading-snug">{store.weekdayDescriptions[0]}</span>
                         </div>
                       )}
@@ -424,10 +452,10 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[11px] font-mono text-[#171717]/70 hover:text-[#171717] underline underline-offset-2 whitespace-nowrap"
+                        className="min-h-[40px] min-[601px]:min-h-0 inline-flex items-center gap-1 text-xs font-mono text-[#171717]/75 hover:text-[#171717] underline underline-offset-2 whitespace-nowrap"
                       >
                         <span>Google 지도 열기</span>
-                        <ExternalLink className="w-3 h-3" />
+                        <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </div>
                   )}
@@ -438,11 +466,11 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
         </div>
 
         {selectedStore && selectedStore.weekdayDescriptions && selectedStore.weekdayDescriptions.length > 1 && (
-          <details className="mt-3 pt-3 border-t border-black/8 text-[11px] text-[#171717]/70">
-            <summary className="cursor-pointer font-medium text-[#171717] select-none">
+          <details className="mt-3 pt-3 border-t border-black/8 text-xs text-[#171717]/70">
+            <summary className="cursor-pointer font-medium text-[#171717] select-none py-1">
               선택 매장 전체 요일별 운영 시간 보기
             </summary>
-            <ul className="mt-1.5 space-y-0.5 pl-1 font-mono text-[10px]">
+            <ul className="mt-1.5 space-y-0.5 pl-1 font-mono text-xs">
               {selectedStore.weekdayDescriptions.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -452,7 +480,10 @@ const InteractiveGoogleStoreLocator: React.FC<InteractiveGoogleStoreLocatorProps
       </div>
 
       {/* Right Interactive Google Map */}
-      <div className="min-[1025px]:col-span-7 relative w-full h-[380px] min-[601px]:h-[480px] min-[1025px]:h-[520px] rounded-3xl overflow-hidden border border-black/12 shadow-lg bg-[#EFECE6]">
+      <div
+        ref={mapContainerRef}
+        className="min-[1025px]:col-span-7 relative w-full h-[380px] min-[601px]:h-[480px] min-[1025px]:h-[520px] rounded-3xl overflow-hidden border border-black/12 shadow-lg bg-[#EFECE6]"
+      >
         <GoogleMap
           mapId="DEMO_MAP_ID"
           defaultCenter={{ lat: 37.5326, lng: 127.0246 }}
@@ -563,7 +594,7 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
               {providerName} 매장 가이드
             </span>
           </div>
-          <span className="text-[11px] font-mono tabular-nums text-[#171717]/55 whitespace-nowrap">
+          <span className="text-xs font-mono tabular-nums text-[#171717]/55 whitespace-nowrap">
             {filteredStores.length}곳
           </span>
         </div>
@@ -581,7 +612,7 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
                   href={primaryExternalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-all whitespace-nowrap ${
+                  className={`min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-all whitespace-nowrap ${
                     isKakao
                       ? 'bg-[#FEE500] text-[#191919] hover:brightness-95'
                       : 'bg-[#03C75A] text-white hover:brightness-95'
@@ -593,7 +624,7 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
                 <button
                   type="button"
                   onClick={onResetToSeoul}
-                  className="text-xs underline underline-offset-4 text-[#171717]/75 hover:text-[#171717] cursor-pointer whitespace-nowrap px-2 py-1"
+                  className="min-h-[44px] text-xs underline underline-offset-4 text-[#171717]/75 hover:text-[#171717] cursor-pointer whitespace-nowrap px-3 py-2"
                 >
                   서울 주요 매장 보기
                 </button>
@@ -625,7 +656,7 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
                     <h4 className="font-serif text-base font-medium text-[#171717] leading-snug break-keep">
                       {store.name}
                     </h4>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EFECE6] text-[#171717]/80 border border-black/10 shrink-0 whitespace-nowrap">
+                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#171717]/80 border border-black/10 shrink-0 whitespace-nowrap">
                       {store.badge}
                     </span>
                   </div>
@@ -638,10 +669,10 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#171717]/80 hover:text-[#171717] underline underline-offset-2 whitespace-nowrap"
+                      className="min-h-[40px] min-[601px]:min-h-0 inline-flex items-center gap-1 text-xs font-medium text-[#171717]/80 hover:text-[#171717] underline underline-offset-2 whitespace-nowrap"
                     >
                       <span>{providerName}에서 열기</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
@@ -677,11 +708,11 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
               style={{ backgroundColor: isKakao ? '#FEE500' : '#03C75A' }}
             />
             <span className="text-xs font-semibold text-[#171717] whitespace-nowrap">
-              {providerName} 공식 연동
+              {providerName} 바로 연결
             </span>
           </div>
 
-          <span className="text-[11px] font-mono text-[#171717]/55 whitespace-nowrap">
+          <span className="text-xs font-mono text-[#171717]/55 whitespace-nowrap">
             {isKakao ? 'KAKAO MAP LINK' : 'NAVER MAP LINK'}
           </span>
         </div>
@@ -700,7 +731,7 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
                 <Navigation className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-[#171717]/50 block">
+                <span className="text-xs font-mono tracking-[0.12em] uppercase text-[#171717]/55 block">
                   {selectedGuide ? `${selectedGuide.area} · ${selectedGuide.badge}` : 'CUSTOM SEARCH QUERY'}
                 </span>
                 <h4 className="font-serif text-xl min-[601px]:text-2xl text-[#171717] font-medium leading-snug mt-0.5 break-keep text-pretty">
@@ -719,7 +750,7 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
                 href={primaryExternalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex-1 inline-flex items-center justify-center gap-2 px-4 min-[601px]:px-5 py-3 rounded-full text-xs min-[601px]:text-sm font-semibold transition-all shadow-sm whitespace-nowrap ${
+                className={`min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 px-4 min-[601px]:px-5 py-3 rounded-full text-xs min-[601px]:text-sm font-semibold transition-all shadow-sm whitespace-nowrap ${
                   isKakao
                     ? 'bg-[#FEE500] text-[#191919] hover:brightness-95 border border-black/10'
                     : 'bg-[#03C75A] text-white hover:brightness-95'
@@ -733,7 +764,7 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
                 href={secondaryExternalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#171717] border border-black/15 hover:border-black text-xs font-medium transition-colors whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#171717] border border-black/15 hover:border-black text-xs font-medium transition-colors whitespace-nowrap"
               >
                 <span>{otherProviderName} 보기</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -743,14 +774,14 @@ const KoreanExternalMapLocator: React.FC<KoreanExternalMapLocatorProps> = ({
         </div>
 
         {/* Bottom Notice + In-App Google Maps Switch */}
-        <div className="relative z-10 flex flex-col min-[601px]:flex-row min-[601px]:items-center justify-between gap-2.5 pt-3 border-t border-black/10 text-[11px] text-[#171717]/65">
+        <div className="relative z-10 flex flex-col min-[601px]:flex-row min-[601px]:items-center justify-between gap-2.5 pt-3 border-t border-black/10 text-xs text-[#171717]/65">
           <p className="leading-relaxed break-keep text-pretty">
-            외부 지도 보안 정책상 공식 {providerName} 창으로 안전하게 연결됩니다.
+            외부 지도 보안 정책상 {providerName} 새 창으로 안전하게 연결됩니다.
           </p>
           <button
             type="button"
             onClick={() => onSwitchProvider('google')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#171717] underline underline-offset-4 hover:text-black cursor-pointer whitespace-nowrap self-start min-[601px]:self-auto shrink-0"
+            className="min-h-[44px] min-[601px]:min-h-0 inline-flex items-center gap-1 text-xs font-medium text-[#171717] underline underline-offset-4 hover:text-black cursor-pointer whitespace-nowrap self-start min-[601px]:self-auto shrink-0"
           >
             <span>화면 내 구글 지도로 보기</span>
           </button>
@@ -816,7 +847,7 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
             Offline Events &amp; Store Locator
           </h2>
           <p className="text-[13px] min-[601px]:text-sm text-[#171717]/70 mt-3 max-w-2xl leading-relaxed break-keep text-pretty">
-            탬버린즈의 최신 오프라인 전시·팝업 행사와 공식 공지사항을 확인하고,
+            탬버린즈의 최신 오프라인 전시·팝업 행사와 매장 공지사항을 확인하고,
             원하는 지도 서비스를 선택해 가까운 오프라인 매장의 위치를 바로 찾아보세요.
           </p>
         </div>
@@ -834,7 +865,7 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 min-[601px]:px-4 py-2 rounded-full text-xs border transition-all cursor-pointer whitespace-nowrap ${
+              className={`min-h-[44px] min-[601px]:min-h-[38px] px-3.5 min-[601px]:px-4 py-2 rounded-full text-xs border transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
                   ? 'bg-[#171717] text-white border-[#171717] shadow-sm'
                   : 'bg-white/75 text-[#171717]/75 border-black/15 hover:border-black'
@@ -864,11 +895,11 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#171717]/55">
+                    <span className="text-xs font-mono tracking-[0.14em] uppercase text-[#171717]/55">
                       {evt.category}
                     </span>
                     <span
-                      className="text-[11px] font-medium px-2.5 py-0.5 rounded-full text-[#171717] border border-black/10 whitespace-nowrap"
+                      className="text-xs font-medium px-2.5 py-0.5 rounded-full text-[#171717] border border-black/10 whitespace-nowrap"
                       style={{ backgroundColor: `${evt.scentColor}26` }}
                     >
                       {evt.status}
@@ -887,7 +918,7 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                   <div className="mt-4 p-3.5 rounded-2xl bg-white/70 border border-black/8 space-y-1.5 text-xs text-[#171717]/75">
                     <div className="flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-[#171717]/50 shrink-0" />
-                      <span className="font-mono text-[11px] tabular-nums">{evt.period}</span>
+                      <span className="font-mono text-xs tabular-nums">{evt.period}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
@@ -899,13 +930,13 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-black/8 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[11px] text-[#171717]/60 break-keep">
+                  <span className="text-xs text-[#171717]/60 break-keep">
                     {evt.highlightNote}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleLocateEventVenue(evt.storeSearchQuery)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                    className="min-h-[44px] min-[601px]:min-h-[38px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                   >
                     <Compass className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>매장 위치 보기</span>
@@ -917,13 +948,13 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
         </div>
       )}
 
-      {/* Part 2: Official Notices & Brand Announcements */}
+      {/* Part 2: Store Notices & Announcements */}
       {(activeTab === 'all' || activeTab === 'notices') && (
         <div className="mb-16">
           <div className="flex items-center gap-2 mb-5">
             <Megaphone className="w-4 h-4 text-[#D4AF37]" />
             <h3 className="font-serif text-2xl text-[#171717] font-normal break-keep">
-              공식 공지사항 (Notices)
+              전시 · 매장 공지사항 (Notices)
             </h3>
           </div>
 
@@ -936,14 +967,14 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                     type="button"
                     onClick={() => setExpandedNoticeId(isOpen ? null : notice.id)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 min-[601px]:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    className="w-full min-h-[52px] px-5 min-[601px]:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
                       <div className="flex items-center gap-2 shrink-0">
                         {notice.isPinned && (
                           <PinIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
                         )}
-                        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#171717]/80 border border-black/10 whitespace-nowrap">
+                        <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#171717]/80 border border-black/10 whitespace-nowrap">
                           {notice.tag}
                         </span>
                       </div>
@@ -953,7 +984,7 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-xs font-mono tabular-nums text-[#171717]/50 hidden sm:inline">
+                      <span className="text-xs font-mono tabular-nums text-[#171717]/55 hidden sm:inline">
                         {notice.date}
                       </span>
                       {isOpen ? (
@@ -968,7 +999,7 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                     <div className="px-5 min-[601px]:px-6 pb-5 pt-1 text-xs text-[#171717]/75 space-y-2 border-t border-black/5 bg-[#FAF9F5]/60">
                       <p className="font-medium text-[#171717] break-keep">{notice.summary}</p>
                       <p className="leading-relaxed break-keep">{notice.details}</p>
-                      <span className="block sm:hidden text-[11px] font-mono tabular-nums text-[#171717]/50 pt-1">
+                      <span className="block sm:hidden text-xs font-mono tabular-nums text-[#171717]/55 pt-1">
                         등록일: {notice.date}
                       </span>
                     </div>
@@ -1010,7 +1041,7 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setMapProvider(provider.id)}
-                  className={`flex items-center justify-center gap-1.5 px-2.5 min-[601px]:px-4 py-2 rounded-xl min-[601px]:rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] min-[601px]:min-h-[38px] flex items-center justify-center gap-1.5 px-2.5 min-[601px]:px-4 py-2 rounded-xl min-[601px]:rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#171717] text-white shadow-sm'
                       : 'text-[#171717]/70 hover:text-[#171717]'
@@ -1037,7 +1068,7 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                   key={preset.id}
                   type="button"
                   onClick={() => handlePresetClick(preset)}
-                  className={`px-3 min-[601px]:px-3.5 py-1.5 rounded-full text-xs border transition-all cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] min-[601px]:min-h-[36px] px-3.5 py-2 rounded-full text-xs border transition-all cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#171717] text-white border-[#171717] shadow-sm'
                       : 'bg-white/80 text-[#171717]/75 border-black/15 hover:border-black'
@@ -1058,12 +1089,12 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="지역·매장 검색 (예: 성수, 부산)"
                 aria-label="오프라인 매장 지역 검색"
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-full bg-white/90 border border-black/15 focus:outline-none focus:border-[#171717] text-[#171717] placeholder:text-[#171717]/40"
+                className="w-full min-h-[44px] min-[601px]:min-h-[38px] pl-9 pr-3 py-2 text-xs rounded-full bg-white/90 border border-black/15 focus:outline-none focus:border-[#171717] text-[#171717] placeholder:text-[#171717]/40"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+              className="min-h-[44px] min-[601px]:min-h-[38px] px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors cursor-pointer shrink-0 whitespace-nowrap"
             >
               찾기
             </button>
@@ -1090,13 +1121,13 @@ export const OfflineEventsAndStoresSection: React.FC = () => {
                 Google Maps API 키를 불러오는 중이거나 설정되지 않았습니다.
               </p>
               <p className="text-xs text-[#171717]/65 max-w-md mx-auto leading-relaxed break-keep text-pretty">
-                상단에서 카카오맵 또는 네이버지도를 선택하시거나, 아래 버튼을 눌러 공식 Google 지도로 바로 확인하실 수 있습니다.
+                상단에서 카카오맵 또는 네이버지도를 선택하시거나, 아래 버튼을 눌러 Google 지도 새 창으로 바로 확인하실 수 있습니다.
               </p>
               <a
                 href={buildExternalMapUrl('google', queryRequest.query)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-xs font-medium hover:bg-black transition-colors whitespace-nowrap"
               >
                 <span>Google 지도에서 탬버린즈 검색</span>
                 <ExternalLink className="w-3.5 h-3.5" />

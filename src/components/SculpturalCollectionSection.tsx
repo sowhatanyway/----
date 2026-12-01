@@ -34,7 +34,7 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
       <div className="flex flex-col min-[601px]:flex-row min-[601px]:items-end justify-between mb-12 min-[601px]:mb-14 border-b border-black/10 pb-6">
         <div>
           <span className="text-xs tracking-[0.25em] text-[#171717]/60 uppercase block mb-2 font-mono">
-            Official Verified Collection
+            Sculptural Fragrance Archive
           </span>
           <h2 className="font-serif text-3xl min-[601px]:text-4xl min-[1025px]:text-5xl text-[#171717] font-light text-balance">
             Sculptural Collection
@@ -73,10 +73,10 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                     imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
-                    <span className="text-[11px] font-medium tracking-wider text-white">
+                    <span className="text-xs font-medium tracking-wider text-white">
                       {item.badgeText}
                     </span>
-                    <span className="text-[11px] font-mono text-white/90 underline underline-offset-2">
+                    <span className="text-xs font-mono text-white/95 underline underline-offset-2 whitespace-nowrap">
                       상세 · 후기
                     </span>
                   </div>
@@ -91,7 +91,7 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                     <button
                       type="button"
                       onClick={() => onOpenProductModal(item)}
-                      className="inline-flex items-center gap-1 text-[#171717]/80 hover:text-[#171717] transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0"
+                      className="min-h-[40px] min-[601px]:min-h-0 px-1.5 inline-flex items-center gap-1 text-[#171717]/80 hover:text-[#171717] transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0"
                     >
                       <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
                       <span className="font-semibold">{stats.count > 0 ? stats.avg.toFixed(1) : 'NEW'}</span>
@@ -120,7 +120,7 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
 
               {/* Olfactory Notes + Commerce & Review Actions */}
               <div className="mt-5 pt-4 border-t border-black/10">
-                <div className="text-[11px] text-[#171717]/70 font-mono space-y-1 mb-4">
+                <div className="text-xs text-[#171717]/70 font-mono space-y-1 mb-4">
                   {item.extraMeta ? (
                     item.extraMeta.map((meta, idx) => (
                       <div key={idx} className="flex justify-between gap-2">
@@ -151,7 +151,7 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                     <button
                       type="button"
                       onClick={() => onAddToCart(item.id)}
-                      className="min-h-[42px] px-2.5 min-[601px]:px-3 py-2 bg-[#171717] text-white text-[11px] min-[601px]:text-xs font-medium tracking-wide rounded-full hover:bg-black transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+                      className="min-h-[44px] px-2.5 min-[601px]:px-3 py-2.5 bg-[#171717] text-white text-xs font-medium tracking-wide rounded-full hover:bg-black transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
                     >
                       <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                       <span>장바구니 담기</span>
@@ -160,7 +160,7 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                     <button
                       type="button"
                       onClick={() => onOpenProductModal(item)}
-                      className="min-h-[42px] px-2.5 min-[601px]:px-3 py-2 border border-black/20 text-[#171717] text-[11px] min-[601px]:text-xs font-medium tracking-wide rounded-full hover:border-[#171717] hover:bg-white/70 transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap tabular-nums"
+                      className="min-h-[44px] px-2.5 min-[601px]:px-3 py-2.5 border border-black/20 text-[#171717] text-xs font-medium tracking-wide rounded-full hover:border-[#171717] hover:bg-white/70 transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap tabular-nums"
                     >
                       <MessageSquare className="w-3.5 h-3.5 shrink-0" />
                       <span>후기 ({stats.count})</span>
@@ -171,9 +171,9 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                     <button
                       type="button"
                       onClick={() => onSelectAndSpray(item.scentKey!)}
-                      className="w-full py-2 text-[11px] font-mono tracking-wider text-[#171717]/65 hover:text-[#171717] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full min-h-[44px] min-[601px]:min-h-[38px] py-2.5 text-xs font-mono tracking-wider text-[#171717]/75 hover:text-[#171717] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                     >
-                      <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>상단 히어로에서 미스트 분사하기</span>
                     </button>
                   )}

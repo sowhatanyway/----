@@ -4,13 +4,19 @@ import { ScentKey } from '../types.ts';
 interface BottleSvgProps {
   scentKey?: ScentKey | 'lale' | 'candle';
   className?: string;
+  ariaLabel?: string;
 }
 
-export const BottleSvg: React.FC<BottleSvgProps> = ({ scentKey = 'chamo', className = 'w-full h-full' }) => {
+export const BottleSvg: React.FC<BottleSvgProps> = ({
+  scentKey = 'chamo',
+  className = 'w-full h-full',
+  ariaLabel
+}) => {
+  const label = ariaLabel || `TAMBURINS ${scentKey} 일러스트`;
   switch (scentKey) {
     case 'chamo':
       return (
-        <svg viewBox="0 0 200 260" className={className}>
+        <svg viewBox="0 0 200 260" className={className} role="img" aria-label={label}>
           <ellipse cx="100" cy="240" rx="60" ry="12" fill="rgba(0,0,0,0.12)" />
           <path
             d="M100,20 C145,20 175,70 175,140 C175,200 145,230 100,230 C55,230 25,200 25,140 C25,70 55,20 100,20 Z"
@@ -56,7 +62,7 @@ export const BottleSvg: React.FC<BottleSvgProps> = ({ scentKey = 'chamo', classN
 
     case 'pumkini':
       return (
-        <svg viewBox="0 0 200 260" className={className}>
+        <svg viewBox="0 0 200 260" className={className} role="img" aria-label={label}>
           <defs>
             <linearGradient id="silverGrad-pumkini" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#E6E6E6" />
@@ -109,7 +115,7 @@ export const BottleSvg: React.FC<BottleSvgProps> = ({ scentKey = 'chamo', classN
 
     case 'evening':
       return (
-        <svg viewBox="0 0 200 260" className={className}>
+        <svg viewBox="0 0 200 260" className={className} role="img" aria-label={label}>
           <defs>
             <linearGradient id="roseGrad-evening" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#F7A8B8" />
@@ -166,7 +172,7 @@ export const BottleSvg: React.FC<BottleSvgProps> = ({ scentKey = 'chamo', classN
 
     case 'metal':
       return (
-        <svg viewBox="0 0 220 240" className={className}>
+        <svg viewBox="0 0 220 240" className={className} role="img" aria-label={label}>
           <ellipse cx="110" cy="220" rx="65" ry="10" fill="rgba(0,0,0,0.12)" />
           <path
             d="M40,90 C40,40 180,40 180,90 C180,170 160,200 110,200 C60,200 40,170 40,90 Z"
@@ -212,7 +218,7 @@ export const BottleSvg: React.FC<BottleSvgProps> = ({ scentKey = 'chamo', classN
 
     case 'lale':
       return (
-        <svg viewBox="0 0 200 260" className={className}>
+        <svg viewBox="0 0 200 260" className={className} role="img" aria-label={label}>
           <defs>
             <linearGradient id="silverGrad-lale" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#E6E6E6" />
@@ -265,7 +271,7 @@ export const BottleSvg: React.FC<BottleSvgProps> = ({ scentKey = 'chamo', classN
 
     case 'candle':
       return (
-        <svg viewBox="0 0 200 240" className={className}>
+        <svg viewBox="0 0 200 240" className={className} role="img" aria-label={label}>
           <ellipse cx="100" cy="220" rx="60" ry="12" fill="rgba(0,0,0,0.12)" />
           <rect x="45" y="60" width="110" height="150" rx="12" fill="#FAF8F5" stroke="#D1CCC1" strokeWidth="2" />
           <ellipse cx="100" cy="60" rx="55" ry="12" fill="#E8E3D8" stroke="#D1CCC1" strokeWidth="2" />

@@ -26,7 +26,11 @@ export const ProductImage: React.FC<ProductImageProps> = ({
       <div
         className={`flex items-center justify-center bg-gradient-to-br from-[#EFECE6] to-[#E2DDD3] p-6 ${className}`}
       >
-        <BottleSvg scentKey={visualKey} className="w-2/3 h-2/3 max-w-[160px] max-h-[160px]" />
+        <BottleSvg
+          scentKey={visualKey}
+          ariaLabel={alt}
+          className="w-2/3 h-2/3 max-w-[160px] max-h-[160px]"
+        />
       </div>
     );
   }

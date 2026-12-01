@@ -131,7 +131,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 type="button"
                 onClick={() => setStep('bag')}
                 aria-label="쇼핑백으로 돌아가기"
-                className="p-1.5 rounded-full hover:bg-black/5 cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-black/5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -151,7 +151,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => setStep('history')}
-                className="text-[11px] font-mono underline underline-offset-2 text-[#171717]/70 hover:text-[#171717] cursor-pointer px-2 py-1 tabular-nums"
+                className="min-h-[40px] text-xs font-mono underline underline-offset-2 text-[#171717]/75 hover:text-[#171717] cursor-pointer px-2 py-1 tabular-nums"
               >
                 주문내역 ({orders.length})
               </button>
@@ -160,7 +160,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => setStep('bag')}
-                className="text-[11px] font-mono underline underline-offset-2 text-[#171717]/70 hover:text-[#171717] cursor-pointer px-2 py-1"
+                className="min-h-[40px] text-xs font-mono underline underline-offset-2 text-[#171717]/75 hover:text-[#171717] cursor-pointer px-2 py-1"
               >
                 쇼핑백으로
               </button>
@@ -169,7 +169,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="쇼핑백 닫기"
-              className="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center hover:bg-[#171717] hover:text-white transition-colors cursor-pointer"
+              className="w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/15 flex items-center justify-center hover:bg-[#171717] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -234,7 +234,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             <h4 className="font-serif text-base font-semibold text-[#171717] truncate">
                               {product.name}
                             </h4>
-                            <p className="text-[11px] font-mono text-[#171717]/55">
+                            <p className="text-xs font-mono text-[#171717]/55">
                               {product.koreanName} · {product.volume}
                             </p>
                           </div>
@@ -242,9 +242,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             type="button"
                             onClick={() => onRemoveItem(product.id)}
                             aria-label={`${product.name} 삭제`}
-                            className="p-1 text-[#171717]/40 hover:text-red-700 cursor-pointer"
+                            className="w-10 h-10 flex items-center justify-center text-[#171717]/45 hover:text-red-700 cursor-pointer"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
 
@@ -253,18 +253,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             <button
                               type="button"
                               onClick={() => onUpdateQuantity(product.id, -1)}
-                              className="w-7 h-7 flex items-center justify-center text-xs hover:bg-black/5 rounded-l-full cursor-pointer"
+                              className="w-10 h-10 flex items-center justify-center text-sm hover:bg-black/5 rounded-l-full cursor-pointer"
                               aria-label="수량 감소"
                             >
                               −
                             </button>
-                            <span className="w-7 text-center text-xs font-mono tabular-nums">
+                            <span className="w-8 text-center text-xs font-mono tabular-nums">
                               {quantity}
                             </span>
                             <button
                               type="button"
                               onClick={() => onUpdateQuantity(product.id, 1)}
-                              className="w-7 h-7 flex items-center justify-center text-xs hover:bg-black/5 rounded-r-full cursor-pointer"
+                              className="w-10 h-10 flex items-center justify-center text-sm hover:bg-black/5 rounded-r-full cursor-pointer"
                               aria-label="수량 증가"
                             >
                               +
@@ -286,7 +286,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           {step === 'checkout' && (
             <form id="checkout-form" onSubmit={handleCheckoutSubmit} className="space-y-4">
               <div className="p-4 rounded-2xl bg-[#EFECE6] border border-black/10 space-y-2">
-                <span className="text-[11px] font-mono text-[#171717]/60 block">주문 상품 요약</span>
+                <span className="text-xs font-mono text-[#171717]/65 block">주문 상품 요약</span>
                 {detailedItems.map(({ product, quantity }) => (
                   <div
                     key={product.id}
@@ -303,16 +303,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               {currentUser && (
-                <div className="px-3.5 py-2 rounded-xl bg-white/80 border border-black/10 flex items-center justify-between text-[11px] text-[#171717]/75">
+                <div className="px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/10 flex flex-wrap items-center justify-between gap-1 text-xs text-[#171717]/75">
                   <span>
                     <strong className="text-[#171717]">{currentUser.name}님</strong> 회원 정보 적용됨
                   </span>
-                  <span className="font-mono text-[10px] text-[#171717]/50">{currentUser.email}</span>
+                  <span className="font-mono text-xs text-[#171717]/55">{currentUser.email}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                   수령인 성함 *
                 </label>
                 <input
@@ -320,12 +320,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="홍길동"
-                  className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                   연락처 *
                 </label>
                 <input
@@ -333,12 +333,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="010-1234-5678"
-                  className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                   배송지 주소 *
                 </label>
                 <input
@@ -346,12 +346,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="서울시 강남구 압구정로 ... 상세주소"
-                  className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1">
                   배송 요청사항
                 </label>
                 <input
@@ -359,12 +359,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   value={memo}
                   onChange={(e) => setMemo(e.target.value)}
                   placeholder="예: 문 앞에 놓아주세요 / 선물 포장 요청"
-                  className="w-full px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-white border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1.5">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1.5">
                   결제 수단
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -373,7 +373,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       key={method}
                       type="button"
                       onClick={() => setPaymentMethod(method)}
-                      className={`py-2.5 px-2 text-[11px] rounded-xl border transition-colors cursor-pointer ${
+                      className={`min-h-[44px] py-2.5 px-2 text-xs rounded-xl border transition-colors cursor-pointer ${
                         paymentMethod === method
                           ? 'bg-[#171717] text-white border-[#171717]'
                           : 'bg-white border-black/15 text-[#171717]/80 hover:border-black'
@@ -405,7 +405,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               <div className="p-4 rounded-2xl bg-[#EFECE6] border border-black/10 space-y-3 text-xs">
-                <div className="font-mono text-[11px] text-[#171717]/60 flex items-center gap-1.5">
+                <div className="font-mono text-xs text-[#171717]/65 flex items-center gap-1.5">
                   <Receipt className="w-3.5 h-3.5" />
                   <span>주문 상세 내역</span>
                 </div>
@@ -430,7 +430,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             onClose();
                             onOpenProductForReview(item.productId);
                           }}
-                          className="text-[11px] underline text-[#171717]/70 hover:text-[#171717] cursor-pointer"
+                          className="min-h-[36px] text-xs underline text-[#171717]/75 hover:text-[#171717] cursor-pointer"
                         >
                           후기 작성
                         </button>
@@ -463,7 +463,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   setStep('bag');
                   onClose();
                 }}
-                className="w-full py-3 bg-[#171717] text-white text-xs tracking-wider rounded-full hover:bg-black transition-colors cursor-pointer"
+                className="w-full min-h-[44px] py-3 bg-[#171717] text-white text-xs tracking-wider rounded-full hover:bg-black transition-colors cursor-pointer"
               >
                 쇼핑 계속하기
               </button>
@@ -486,7 +486,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <span className="font-semibold text-[#171717]">#{ord.orderId}</span>
                       <span className="text-[#171717]/55">{ord.createdAt}</span>
                     </div>
-                    <div className="text-[11px] text-emerald-800 font-medium">{ord.status}</div>
+                    <div className="text-xs text-emerald-800 font-medium">{ord.status}</div>
                     <div className="border-t border-black/8 pt-2 space-y-1.5">
                       {ord.items.map((item) => (
                         <div
@@ -502,7 +502,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                               onClose();
                               onOpenProductForReview(item.productId);
                             }}
-                            className="text-[11px] underline text-[#171717]/70 hover:text-[#171717] cursor-pointer"
+                            className="min-h-[36px] text-xs underline text-[#171717]/75 hover:text-[#171717] cursor-pointer"
                           >
                             리뷰 남기기
                           </button>

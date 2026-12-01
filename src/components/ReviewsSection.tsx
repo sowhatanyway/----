@@ -114,27 +114,30 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
         <div className="flex flex-col min-[601px]:flex-row min-[601px]:items-end justify-between mb-12 border-b border-black/10 pb-6 gap-6">
           <div>
             <span className="text-xs tracking-[0.25em] text-[#171717]/60 uppercase block mb-2 font-mono">
-              Customer Olfactory Journal
+              Sample Olfactory Journal · 예시 후기
             </span>
             <h2 className="font-serif text-3xl min-[601px]:text-4xl min-[1025px]:text-5xl text-[#171717] font-light leading-tight break-keep text-pretty">
-              Verified Reviews &amp; Impressions
+              Sample Reviews &amp; Impressions
             </h2>
+            <p className="text-xs text-[#171717]/70 mt-2.5 leading-relaxed break-keep text-pretty">
+              <strong className="font-medium text-[#171717]">예시 후기 안내:</strong> 기본으로 표시되는 후기는 UI 시연을 위한 예시 후기이며, 왼쪽 양식에서 직접 새 후기를 작성해 보실 수 있습니다.
+            </p>
           </div>
 
-          <div className="flex items-center gap-6 tabular-nums">
+          <div className="flex items-center gap-6 tabular-nums shrink-0">
             <div>
-              <span className="text-[11px] font-mono text-[#171717]/55 block">평균 만족도</span>
+              <span className="text-xs font-mono text-[#171717]/60 block">평균 만족도</span>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <Star className="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]" />
                 <span className="font-serif text-3xl font-semibold text-[#171717]">
                   {overallAvg}
                 </span>
-                <span className="text-xs font-mono text-[#171717]/50">/ 5.0</span>
+                <span className="text-xs font-mono text-[#171717]/55">/ 5.0</span>
               </div>
             </div>
             <div className="h-10 w-px bg-black/10" />
             <div>
-              <span className="text-[11px] font-mono text-[#171717]/55 block">전체 후기</span>
+              <span className="text-xs font-mono text-[#171717]/60 block">전체 후기</span>
               <span className="font-serif text-3xl font-semibold text-[#171717] block mt-0.5">
                 {reviews.length}
               </span>
@@ -154,13 +157,13 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1.5">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1.5">
                   제품 선택
                 </label>
                 <select
                   value={formProductId}
                   onChange={(e) => setFormProductId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-[#F5F4EF] border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-[#F5F4EF] border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                 >
                   {COLLECTION_ITEMS.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -171,17 +174,17 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1.5">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1.5">
                   별점 평가
                 </label>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setRating(star)}
                       aria-label={`${star}점 선택`}
-                      className="p-1 cursor-pointer transition-transform hover:scale-110"
+                      className="w-10 h-10 flex items-center justify-center rounded-full cursor-pointer transition-transform hover:scale-110"
                     >
                       <Star
                         className={`w-5 h-5 ${
@@ -192,20 +195,20 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-mono tabular-nums text-[#171717]/75 ml-2">
+                  <span className="text-xs font-mono tabular-nums text-[#171717]/75 ml-1.5">
                     {rating}.0 / 5.0
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1.5">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1.5">
                   향기 인상 태그
                 </label>
                 <select
                   value={scentTag}
                   onChange={(e) => setScentTag(e.target.value as ReviewScentTag)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-[#F5F4EF] border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-[#F5F4EF] border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                 >
                   {REVIEW_SCENT_TAGS.map((tag) => (
                     <option key={tag} value={tag}>
@@ -216,7 +219,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1.5">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1.5">
                   작성자 이름
                 </label>
                 <input
@@ -225,12 +228,12 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                   onChange={(e) => setAuthorName(e.target.value)}
                   placeholder="이름 또는 닉네임"
                   maxLength={24}
-                  className="w-full px-3.5 py-2.5 text-xs bg-[#F5F4EF] border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-xs bg-[#F5F4EF] border border-black/15 rounded-xl focus:outline-none focus:border-[#171717]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono text-[#171717]/65 mb-1.5">
+                <label className="block text-xs font-mono text-[#171717]/70 mb-1.5">
                   감상평
                 </label>
                 <textarea
@@ -263,7 +266,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
           {/* Right 8 cols: Filter Bar + Review Cards */}
           <div className="min-[1025px]:col-span-8 space-y-6">
             {/* Minimalist Filter & Sort Controls */}
-            <div className="flex items-center justify-between gap-2 min-[601px]:gap-3 border-b border-black/10 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 min-[601px]:gap-3 border-b border-black/10 pb-3">
               <div className="flex items-center gap-0.5 min-[601px]:gap-1 bg-white/60 p-1 rounded-full border border-black/10">
                 {REVIEW_CATEGORIES.map((cat) => {
                   const active = selectedCategory === cat.id;
@@ -272,7 +275,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                       key={cat.id}
                       type="button"
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-2.5 min-[601px]:px-4 py-1.5 text-xs rounded-full transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[40px] min-[601px]:min-h-[34px] px-3 min-[601px]:px-4 py-1.5 text-xs rounded-full transition-colors cursor-pointer whitespace-nowrap ${
                         active
                           ? 'bg-[#171717] text-white font-medium'
                           : 'text-[#171717]/70 hover:text-[#171717]'
@@ -288,7 +291,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'newest' | 'rating')}
                 aria-label="후기 정렬 기준"
-                className="px-3 py-1.5 text-xs bg-white/75 border border-black/12 rounded-full focus:outline-none focus:border-[#171717] cursor-pointer shrink-0"
+                className="min-h-[40px] min-[601px]:min-h-[36px] px-3 py-1.5 text-xs bg-white/75 border border-black/12 rounded-full focus:outline-none focus:border-[#171717] cursor-pointer shrink-0"
               >
                 <option value="newest">최신순</option>
                 <option value="rating">별점순</option>
@@ -328,7 +331,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                                 <div className="font-serif text-sm font-semibold text-[#171717] truncate">
                                   {product.name}
                                 </div>
-                                <div className="text-[11px] font-mono text-[#171717]/55 truncate">
+                                <div className="text-xs font-mono text-[#171717]/55 truncate">
                                   {product.koreanName} · {product.volume}
                                 </div>
                               </div>
@@ -356,27 +359,34 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                       </div>
 
                       {/* Footer Metadata */}
-                      <div className="pt-3 border-t border-black/8 flex items-center justify-between gap-2 text-[11px] font-mono text-[#171717]/55">
+                      <div className="pt-3 border-t border-black/8 flex items-center justify-between gap-2 text-xs font-mono text-[#171717]/60">
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
                           <span className="font-medium text-[#171717]/80 whitespace-nowrap">{rev.authorName}</span>
                           <span aria-hidden="true">·</span>
                           <span className="whitespace-nowrap">{rev.scentTag}</span>
-                          {rev.verifiedPurchase && (
+                          {/^rev-[1-6]$/.test(rev.id) ? (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="text-[#171717]/75 bg-[#EFECE6] px-1.5 py-0.5 rounded whitespace-nowrap">
+                                예시 후기
+                              </span>
+                            </>
+                          ) : rev.verifiedPurchase ? (
                             <>
                               <span aria-hidden="true">·</span>
                               <span className="text-emerald-800 whitespace-nowrap">구매인증</span>
                             </>
-                          )}
+                          ) : null}
                         </div>
 
                         <button
                           type="button"
                           onClick={() => onToggleHelpful(rev.id)}
-                          className={`inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 tabular-nums ${
+                          className={`min-h-[40px] min-[601px]:min-h-0 px-2 inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 tabular-nums ${
                             isHelpful ? 'text-[#171717] font-semibold' : 'hover:text-[#171717]'
                           }`}
                         >
-                          <ThumbsUp className="w-3 h-3" />
+                          <ThumbsUp className="w-3.5 h-3.5" />
                           <span>{rev.helpfulCount}</span>
                         </button>
                       </div>
