@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useImperativeHandle, forwardRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useImperativeHandle, forwardRef } from 'react';
 import { ScentKey } from '../types.ts';
 import { SCENT_CONFIGS } from '../data/scents.ts';
 import { ProductImage } from './ProductImage.tsx';
@@ -18,6 +18,10 @@ interface ActiveSprayText {
   id: number;
   text: string;
   fontClass: string;
+  x: number;
+  y: number;
+  areaW: number;
+  areaH: number;
 }
 
 class MistParticle {
@@ -73,13 +77,17 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
   ({ currentScentKey, onSelectScent, soundEnabled }, ref) => {
     const sprayAreaRef = useRef<HTMLDivElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const quoteBoxRef = useRef<HTMLDivElement | null>(null);
     const particlesRef = useRef<MistParticle[]>([]);
     const [timecode, setTimecode] = useState<string>('00:00:14:02');
     const [activeSprayText, setActiveSprayText] = useState<ActiveSprayText | null>(null);
+    const [clampedPos, setClampedPos] = useState<{ x: number; y: number } | null>(null);
     const [revealedScentKey, setRevealedScentKey] = useState<ScentKey | null>(null);
     const textCounterRef = useRef<number>(0);
     const quoteTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const lastQuoteIndexRef = useRef<number>(-1);
+    const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+    const lastTouchSprayAtRef = useRef<number>(0);
 
     const currentScent = SCENT_CONFIGS[currentScentKey];
     const revealedScent = revealedScentKey ? SCENT_CONFIGS[revealedScentKey] : null;
@@ -147,16 +155,54 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
       };
     }, []);
 
+    // Clamp sprayed 2-line narrative text inside viewport margins so edge clicks never clip on mobile
+    useLayoutEffect(() => {
+      if (!activeSprayText) {
+        setClampedPos(null);
+        return;
+      }
+      const box = quoteBoxRef.current;
+      const area = sprayAreaRef.current;
+      const areaW = area?.clientWidth || activeSprayText.areaW || 320;
+      const areaH = area?.clientHeight || activeSprayText.areaH || 380;
+
+      const measuredW = box?.offsetWidth || 240;
+      const measuredH = box?.offsetHeight || 64;
+      const horizontalMargin = areaW <= 440 ? 14 : 20;
+      const verticalMargin = 38;
+      const halfW = measuredW / 2;
+      const halfH = measuredH / 2;
+
+      const finalX =
+        measuredW + horizontalMargin * 2 >= areaW
+          ? areaW / 2
+          : Math.max(
+              halfW + horizontalMargin,
+              Math.min(areaW - halfW - horizontalMargin, activeSprayText.x)
+            );
+
+      const finalY = Math.max(
+        halfH + verticalMargin,
+        Math.min(Math.max(halfH + verticalMargin, areaH - halfH - verticalMargin), activeSprayText.y)
+      );
+
+      setClampedPos({ x: finalX, y: finalY });
+    }, [activeSprayText]);
+
     const triggerSprayAtCoord = (x: number, y: number) => {
       const scent = SCENT_CONFIGS[currentScentKey];
+      const container = sprayAreaRef.current;
+      const areaW = container?.clientWidth || 320;
+      const areaH = container?.clientHeight || 380;
+      const safeX = Math.max(0, Math.min(areaW, x));
+      const safeY = Math.max(0, Math.min(areaH, y));
 
       for (let i = 0; i < 38; i++) {
-        particlesRef.current.push(new MistParticle(x, y, scent.mistColor));
+        particlesRef.current.push(new MistParticle(safeX, safeY, scent.mistColor));
       }
 
       playSprayAudio(soundEnabled);
 
-      // Pick a quote different from the previous one when multiple exist
       let nextIdx = Math.floor(Math.random() * scent.quotes.length);
       if (scent.quotes.length > 1 && nextIdx === lastQuoteIndexRef.current) {
         nextIdx = (nextIdx + 1) % scent.quotes.length;
@@ -165,7 +211,6 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
       const quote = scent.quotes[nextIdx];
       const textId = ++textCounterRef.current;
 
-      // Clear any pending clear timer and replace strictly one active quote so text never overlaps
       if (quoteTimerRef.current) {
         clearTimeout(quoteTimerRef.current);
       }
@@ -173,7 +218,11 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
       setActiveSprayText({
         id: textId,
         text: quote,
-        fontClass: scent.fontClass
+        fontClass: scent.fontClass,
+        x: safeX,
+        y: safeY,
+        areaW,
+        areaH
       });
 
       quoteTimerRef.current = setTimeout(() => {
@@ -182,11 +231,36 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
     };
 
     const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
+      if (Date.now() - lastTouchSprayAtRef.current < 500) return;
       const rect = sprayAreaRef.current?.getBoundingClientRect();
       if (!rect) return;
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       triggerSprayAtCoord(x, y);
+    };
+
+    const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+      if (e.touches.length === 1) {
+        touchStartRef.current = {
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY
+        };
+      }
+    };
+
+    const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      if (!start || e.changedTouches.length === 0) return;
+      const touch = e.changedTouches[0];
+      const dx = Math.abs(touch.clientX - start.x);
+      const dy = Math.abs(touch.clientY - start.y);
+      if (dx < 12 && dy < 12) {
+        const rect = sprayAreaRef.current?.getBoundingClientRect();
+        if (!rect) return;
+        lastTouchSprayAtRef.current = Date.now();
+        triggerSprayAtCoord(touch.clientX - rect.left, touch.clientY - rect.top);
+      }
     };
 
     const handleCircleSelect = (key: ScentKey) => {
@@ -202,14 +276,14 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
         setRevealedScentKey(currentScentKey);
         const width = sprayAreaRef.current.clientWidth;
         const height = sprayAreaRef.current.clientHeight;
-        triggerSprayAtCoord(width / 2, height / 2);
+        triggerSprayAtCoord(width / 2, height * 0.72);
       }
     }));
 
     return (
       <section
         id="hero"
-        className="relative pt-24 pb-12 min-[601px]:pt-28 min-[601px]:pb-16 min-[1025px]:min-h-screen px-4 min-[601px]:px-6 flex flex-col justify-center items-center overflow-hidden"
+        className="relative pt-32 min-[601px]:pt-36 min-[1025px]:pt-28 pb-12 min-[601px]:pb-16 min-[1025px]:min-h-screen px-4 min-[601px]:px-6 flex flex-col justify-center items-center overflow-hidden"
       >
         <div className="w-full max-w-[1080px] mx-auto grid grid-cols-1 min-[601px]:grid-cols-12 gap-6 min-[601px]:gap-7 min-[1025px]:gap-10 items-center">
           {/* 1. Title & Editorial Narrative (Mobile 1st, Tablet/PC Left-Top) */}
@@ -232,7 +306,9 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
             <div
               ref={sprayAreaRef}
               onClick={handleCanvasClick}
-              className="film-frame relative w-full h-[380px] min-[601px]:h-[450px] min-[1025px]:h-[520px] rounded-2xl cursor-pointer group shadow-xl transition-all duration-500 overflow-hidden"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="film-frame relative w-full h-[380px] min-[601px]:h-[450px] min-[1025px]:h-[520px] rounded-2xl cursor-pointer group shadow-xl transition-all duration-500 overflow-hidden touch-pan-y"
               title="화면을 클릭하여 컬러 안개 미스트를 분사해보세요"
             >
               <canvas
@@ -241,7 +317,7 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
               />
               <div className="film-grain" />
 
-              {/* Center Stage Split: Photo Top + Dedicated Non-Overlapping Quote Stage Bottom */}
+              {/* Center Stage: Studio Bottle Photo + Default Prompt */}
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 z-20 px-5 pt-10 pb-10 text-center select-none pointer-events-none">
                 <div className="w-44 min-[601px]:w-52 min-[1025px]:w-64 aspect-[4/3] relative rounded-xl overflow-hidden shadow-2xl border border-black/10 transition-all duration-700 animate-float bg-[#EAE7DF] shrink-0">
                   <ProductImage
@@ -251,27 +327,40 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
                   />
                 </div>
 
-                {/* Single Non-Overlapping Quote / Prompt Stage */}
-                <div className="w-full max-w-md min-h-[70px] flex items-center justify-center">
-                  {activeSprayText ? (
-                    <div
-                      key={activeSprayText.id}
-                      className={`spray-quote-stage px-4 py-2.5 rounded-xl bg-[#F5F4EF]/85 backdrop-blur-xs border border-black/8 shadow-sm text-[#171717] text-[13px] min-[601px]:text-[15px] leading-relaxed break-keep ${activeSprayText.fontClass}`}
-                    >
-                      {activeSprayText.text.split('\n').map((line, idx, arr) => (
-                        <React.Fragment key={idx}>
-                          {line}
-                          {idx < arr.length - 1 && <br />}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  ) : (
+                <div className="w-full max-w-md min-h-[44px] flex items-center justify-center">
+                  {!activeSprayText && (
                     <p className="text-xs font-serif italic text-[#171717]/60 tracking-wider">
                       Tap anywhere inside to spray colored mist
                     </p>
                   )}
                 </div>
               </div>
+
+              {/* Clamped Floating 2-Line Narrative Quote Overlay */}
+              {activeSprayText && (
+                <div
+                  key={activeSprayText.id}
+                  ref={quoteBoxRef}
+                  style={{
+                    left: `${clampedPos ? clampedPos.x : activeSprayText.x}px`,
+                    top: `${clampedPos ? clampedPos.y : activeSprayText.y}px`,
+                    transform: 'translate(-50%, -50%)',
+                    visibility: clampedPos ? 'visible' : 'hidden'
+                  }}
+                  className="absolute z-30 pointer-events-none max-w-[calc(100%-28px)] w-max"
+                >
+                  <div
+                    className={`spray-quote-stage px-3.5 py-2.5 rounded-xl bg-[#F5F4EF]/88 backdrop-blur-xs border border-black/10 shadow-md text-center text-[#171717] text-[13px] min-[601px]:text-[15px] leading-relaxed break-keep ${activeSprayText.fontClass}`}
+                  >
+                    {activeSprayText.text.split('\n').map((line, idx, arr) => (
+                      <React.Fragment key={idx}>
+                        {line}
+                        {idx < arr.length - 1 && <br />}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* 35mm Film Metadata Borders */}
               <div className="absolute top-3 left-4 right-4 flex justify-between gap-2 z-20 pointer-events-none opacity-50">

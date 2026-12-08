@@ -278,7 +278,18 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
   const spanglesRef = useRef<ScentSpangle[]>([]);
   const lastMicroAudioRef = useRef<number>(0);
   const lastMoveSpangleRef = useRef<number>(0);
+  const lastTouchAtRef = useRef<number>(0);
   const loadedImagesRef = useRef<Partial<Record<ScentKey, ScentImagePair>>>({});
+  const selectedPaletteRef = useRef<ScentKey>(selectedPaletteKey);
+  const soundEnabledRef = useRef<boolean>(soundEnabled);
+
+  useEffect(() => {
+    selectedPaletteRef.current = selectedPaletteKey;
+  }, [selectedPaletteKey]);
+
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
 
   // Preload motif & studio product images for all 4 scents
   useEffect(() => {
@@ -384,7 +395,78 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
     }
   }, []);
 
-  const currentColors = SCENT_CONFIGS[selectedPaletteKey].glitterColors;
+  const emitTrailAt = useCallback((x: number, y: number) => {
+    const activeKey = selectedPaletteRef.current;
+    const colors = SCENT_CONFIGS[activeKey].glitterColors;
+
+    for (let i = 0; i < 3; i++) {
+      particlesRef.current.push(new GlitterStar(x, y, colors, false));
+    }
+    if (particlesRef.current.length > 260) {
+      particlesRef.current.splice(0, particlesRef.current.length - 260);
+    }
+
+    const now = Date.now();
+    // Emit trailing scent spangles gracefully every ~150ms
+    if (now - lastMoveSpangleRef.current > 150) {
+      lastMoveSpangleRef.current = now;
+      const pair = loadedImagesRef.current[activeKey];
+      if (pair) {
+        const useMotif = Math.random() > 0.32;
+        const img = useMotif ? pair.motif : pair.product;
+        spanglesRef.current.push(
+          new ScentSpangle(x, y, colors, img, useMotif, false)
+        );
+        if (spanglesRef.current.length > 65) {
+          spanglesRef.current.splice(0, spanglesRef.current.length - 65);
+        }
+      }
+    }
+
+    // Subtle, gentle micro-sparkle sound throttled
+    if (now - lastMicroAudioRef.current > 140) {
+      lastMicroAudioRef.current = now;
+      playGlitterMoodAudio(activeKey, soundEnabledRef.current, 'micro');
+    }
+  }, []);
+
+  // Wire non-passive touchstart & touchmove events on canvas for mobile finger sparkle/spangle painting
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (!e.touches || e.touches.length === 0) return;
+      e.preventDefault();
+      lastTouchAtRef.current = Date.now();
+      const rect = canvas.getBoundingClientRect();
+      const activeKey = selectedPaletteRef.current;
+
+      for (let i = 0; i < e.touches.length; i++) {
+        const touch = e.touches[i];
+        emitBurstAt(touch.clientX - rect.left, touch.clientY - rect.top, activeKey, 8, 30);
+      }
+      playGlitterMoodAudio(activeKey, soundEnabledRef.current, 'burst');
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!e.touches || e.touches.length === 0) return;
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      for (let i = 0; i < e.touches.length; i++) {
+        const touch = e.touches[i];
+        emitTrailAt(touch.clientX - rect.left, touch.clientY - rect.top);
+      }
+    };
+
+    canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+
+    return () => {
+      canvas.removeEventListener('touchstart', handleTouchStart);
+      canvas.removeEventListener('touchmove', handleTouchMove);
+    };
+  }, [emitBurstAt, emitTrailAt]);
 
   const handlePaletteSelect = (key: ScentKey) => {
     setSelectedPaletteKey(key);
@@ -400,41 +482,11 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    for (let i = 0; i < 3; i++) {
-      particlesRef.current.push(new GlitterStar(x, y, currentColors, false));
-    }
-    if (particlesRef.current.length > 260) {
-      particlesRef.current.splice(0, particlesRef.current.length - 260);
-    }
-
-    const now = Date.now();
-    // Emit trailing scent spangles gracefully every ~150ms
-    if (now - lastMoveSpangleRef.current > 150) {
-      lastMoveSpangleRef.current = now;
-      const pair = loadedImagesRef.current[selectedPaletteKey];
-      if (pair) {
-        const useMotif = Math.random() > 0.32;
-        const img = useMotif ? pair.motif : pair.product;
-        spanglesRef.current.push(
-          new ScentSpangle(x, y, currentColors, img, useMotif, false)
-        );
-        if (spanglesRef.current.length > 65) {
-          spanglesRef.current.splice(0, spanglesRef.current.length - 65);
-        }
-      }
-    }
-
-    // Subtle, gentle micro-sparkle sound throttled
-    if (now - lastMicroAudioRef.current > 140) {
-      lastMicroAudioRef.current = now;
-      playGlitterMoodAudio(selectedPaletteKey, soundEnabled, 'micro');
-    }
+    emitTrailAt(e.clientX - rect.left, e.clientY - rect.top);
   };
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (Date.now() - lastTouchAtRef.current < 500) return;
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
     const x = e.clientX - rect.left;
@@ -460,7 +512,7 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
           Olfactory Twinkle &amp; Glitter
         </h2>
         <p className="text-[13px] min-[601px]:text-sm text-[#171717]/70 max-w-2xl mx-auto leading-relaxed font-light break-keep text-pretty">
-          마우스를 가볍게 움직이거나 화면을 클릭해 보세요.{' '}
+          마우스나 손가락을 가볍게 움직이거나 화면을 터치·클릭해 보세요.{' '}
           <br className="hidden min-[601px]:inline" />
           각 향수의 고유한 무드에 맞춰 <strong>글리터 별빛과 향기 모티프·오브제 스팽글, 시그니처 사운드</strong>가 실시간으로 피어납니다.
         </p>
@@ -502,12 +554,12 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
         onClick={handleClick}
         className="relative w-full max-w-[1080px] h-[360px] min-[601px]:h-[450px] min-[1025px]:h-[520px] rounded-3xl bg-[#FAF9F5] border border-black/10 shadow-2xl overflow-hidden cursor-crosshair"
       >
-        <canvas ref={canvasRef} className="w-full h-full block" />
+        <canvas ref={canvasRef} className="w-full h-full block touch-none" />
 
         <div className="absolute bottom-5 left-1/2 -translate-x-1/2 pointer-events-none text-center flex flex-col items-center gap-1 w-[90%] min-[601px]:w-auto">
           <span className="text-xs font-mono tracking-wider text-[#171717]/70 uppercase bg-white/85 px-3.5 min-[601px]:px-4 py-1.5 rounded-full border border-black/10 shadow-sm backdrop-blur-sm inline-flex items-center justify-center gap-1.5 leading-snug break-keep min-[601px]:whitespace-nowrap">
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-            <span>[ Move for Glitter &amp; Spangles · Click for Scent Burst ]</span>
+            <span>[ Move / Touch for Glitter &amp; Spangles · Click for Scent Burst ]</span>
           </span>
         </div>
       </div>

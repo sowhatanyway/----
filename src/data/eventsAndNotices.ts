@@ -120,6 +120,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '플래그십',
     area: '서울 성수',
     districtHint: '서울 성동구 연무장5길 일대',
+    address: '서울특별시 성동구 연무장5길 8',
+    hours: '매일 11:00 — 21:00',
+    feature: '노출 콘크리트와 대형 인스톨레이션이 공존하는 성수 시그니처 플래그십 스토어',
     mapQuery: '탬버린즈 성수 플래그십 스토어',
     keywords: ['서울', '성수', '성동', '플래그십', 'seoul', 'seongsu']
   },
@@ -130,6 +133,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '쇼룸',
     area: '서울 압구정·도산',
     districtHint: '서울 강남구 압구정로46길 일대',
+    address: '서울특별시 강남구 압구정로46길 50, 하우스 도산 4F',
+    hours: '매일 11:00 — 21:00',
+    feature: '비정형 왁스 오브제 전시와 1:1 프래그런스 레이어링 큐레이션을 제공하는 쇼룸',
     mapQuery: '탬버린즈 하우스 도산',
     keywords: ['서울', '도산', '하우스도산', '압구정', '청담', '강남', 'seoul', 'dosan']
   },
@@ -140,6 +146,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '플래그십',
     area: '서울 신사·가로수길',
     districtHint: '서울 강남구 압구정로10길 일대',
+    address: '서울특별시 강남구 압구정로10길 44',
+    hours: '매일 11:00 — 21:00',
+    feature: '전 라인업 퍼퓸·쉘 핸드크림 시향과 시그니처 기프트 패키징을 갖춘 가로수길 플래그십',
     mapQuery: '탬버린즈 신사 플래그십 스토어',
     keywords: ['서울', '신사', '가로수길', '강남', 'seoul', 'sinsa']
   },
@@ -150,6 +159,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '플래그십',
     area: '서울 한남',
     districtHint: '서울 용산구 이태원로 일대',
+    address: '서울특별시 용산구 이태원로 238',
+    hours: '매일 11:00 — 21:00',
+    feature: '고요한 성전 무드의 HOLY METAL · PUMKINI 쉘 아카이브 및 포토 인스톨레이션',
     mapQuery: '탬버린즈 한남 플래그십 스토어',
     keywords: ['서울', '한남', '이태원', '용산', '플래그십', 'seoul', 'hannam']
   },
@@ -160,6 +172,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '플래그십',
     area: '서울 삼청·북촌',
     districtHint: '서울 종로구 삼청로 일대',
+    address: '서울특별시 종로구 율곡로3길 84',
+    hours: '매일 11:00 — 20:00',
+    feature: '북촌·삼청의 고즈넉한 정취와 인센스·캔들 테이스팅 라운지가 어우러진 공간',
     mapQuery: '탬버린즈 삼청 플래그십 스토어',
     keywords: ['서울', '삼청', '북촌', '종로', '안국', '플래그십', 'seoul', 'samcheong']
   },
@@ -170,6 +185,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '백화점',
     area: '서울 여의도',
     districtHint: '서울 영등포구 여의대로 일대',
+    address: '서울특별시 영등포구 여의대로 108, 더현대 서울 1F',
+    hours: '월-목 10:30 — 20:00 / 금-일 10:30 — 20:30',
+    feature: '에그 퍼퓸 · 쉘 핸드크림 · 퍼퓸 캔들을 편리하게 시향하고 구매할 수 있는 부티크',
     mapQuery: '탬버린즈 더현대 서울',
     keywords: ['서울', '여의도', '더현대', '영등포', '백화점', 'seoul']
   },
@@ -180,6 +198,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '백화점',
     area: '서울 반포·고속터미널',
     districtHint: '서울 서초구 신반포로 일대',
+    address: '서울특별시 서초구 신반포로 176, 신세계백화점 강남점 1F',
+    hours: '월-목 10:30 — 20:00 / 금-일 10:30 — 20:30',
+    feature: '프리미엄 기프트 포장 및 베스트셀러 향수 전 라인업 상시 시향 부티크',
     mapQuery: '탬버린즈 신세계 강남',
     keywords: ['서울', '강남', '반포', '신세계', '백화점']
   },
@@ -190,6 +211,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '백화점',
     area: '경기 성남·판교',
     districtHint: '경기 성남시 분당구 판교역로 일대',
+    address: '경기도 성남시 분당구 판교역로146번길 20, 현대백화점 판교점 1F',
+    hours: '월-목 10:30 — 20:00 / 금-일 10:30 — 20:30',
+    feature: '판교역과 바로 연결되는 쾌적한 시향 공간 및 시즌 한정 기프트 큐레이션',
     mapQuery: '탬버린즈 현대백화점 판교',
     keywords: ['경기', '성남', '분당', '판교', '현대백화점', '백화점']
   },
@@ -200,6 +224,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '백화점',
     area: '부산 해운대·센텀',
     districtHint: '부산 해운대구 센텀남대로 일대',
+    address: '부산광역시 해운대구 센텀남대로 35, 신세계백화점 센텀시티 1F',
+    hours: '월-목 10:30 — 20:00 / 금-일 10:30 — 20:30',
+    feature: '영남권 대표 부티크로 전 퍼퓸·핸드·캔들 오브제 라인업 시향 지원',
     mapQuery: '탬버린즈 신세계 센텀시티 부산',
     keywords: ['부산', '해운대', '센텀', '신세계', '백화점', 'busan']
   },
@@ -210,6 +237,9 @@ export const CURATED_STORE_DIRECTORY: CuratedStoreGuide[] = [
     badge: '글로벌',
     area: '일본 도쿄 아오야마',
     districtHint: 'Minami-Aoyama, Minato-ku, Tokyo',
+    address: '5-3-2 Minamiaoyama, Minato-ku, Tokyo, Japan',
+    hours: '매일 11:00 — 20:00 (JST)',
+    feature: '아오야마 거리의 미니멀 건축미와 독창적인 조형 오브제를 담은 도쿄 플래그십',
     mapQuery: 'TAMBURINS Tokyo Aoyama',
     keywords: ['도쿄', '아오야마', '일본', '글로벌', 'tokyo', 'aoyama']
   }

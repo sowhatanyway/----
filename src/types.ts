@@ -159,6 +159,9 @@ export interface CuratedStoreGuide {
   badge: '플래그십' | '쇼룸' | '백화점' | '글로벌';
   area: string;
   districtHint: string;
+  address: string;
+  hours: string;
+  feature: string;
   mapQuery: string;
   keywords: string[];
 }

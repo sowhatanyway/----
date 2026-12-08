@@ -72,14 +72,6 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                     className="w-full h-full"
                     imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
-                    <span className="text-xs font-medium tracking-wider text-white">
-                      {item.badgeText}
-                    </span>
-                    <span className="text-xs font-mono text-white/95 underline underline-offset-2 whitespace-nowrap">
-                      상세 · 후기
-                    </span>
-                  </div>
                 </button>
 
                 {/* Clean Unboxed Metadata */}

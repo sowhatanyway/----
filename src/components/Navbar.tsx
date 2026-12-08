@@ -62,14 +62,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
         </nav>
 
-        {/* Zone 3: Icon-Only Controls (Sound, Account, Shopping Bag) + Hamburger Trigger */}
+        {/* Zone 3: Icon-Only Controls (Sound, Account, Shopping Bag) */}
         <div className="flex items-center gap-1.5 min-[601px]:gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? '사운드 끄기' : '사운드 켜기'}
             title={soundEnabled ? '사운드 켜짐' : '음소거'}
-            className="w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/20 flex items-center justify-center hover:border-[#171717] transition-colors cursor-pointer bg-white/60 shrink-0"
+            className="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center hover:border-[#171717] transition-colors cursor-pointer bg-white/60 shrink-0"
           >
             {soundEnabled ? (
               <Volume2 className="w-4 h-4 text-[#D4AF37]" />
@@ -83,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenAuth}
             aria-label={currentUser ? `${currentUser.name}님 계정 관리` : '로그인 및 회원가입'}
             title={currentUser ? `${currentUser.name}님 계정` : '로그인 / 회원가입'}
-            className={`w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
               currentUser
                 ? 'border-[#171717] bg-white text-[#171717]'
                 : 'border-black/20 bg-white/60 text-[#171717]/85 hover:border-[#171717]'
@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenCart}
             aria-label={`쇼핑백 (${cartCount}개)`}
             title={`쇼핑백 (${cartCount})`}
-            className="relative w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full bg-[#171717] text-white hover:bg-black transition-colors cursor-pointer flex items-center justify-center shrink-0 shadow-sm"
+            className="relative w-10 h-10 rounded-full bg-[#171717] text-white hover:bg-black transition-colors cursor-pointer flex items-center justify-center shrink-0 shadow-sm"
           >
             <ShoppingBag className="w-4 h-4" />
             {cartCount > 0 && (
@@ -110,19 +110,37 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="섹션 메뉴 열기"
+            aria-label="전체 메뉴 보기"
             aria-expanded={mobileMenuOpen}
-            className="min-[1025px]:hidden flex items-center justify-center w-11 h-11 min-[601px]:w-10 min-[601px]:h-10 rounded-full border border-black/15 bg-white/70 text-[#171717] hover:border-black transition-colors cursor-pointer shrink-0"
+            className="min-[1025px]:hidden flex items-center justify-center w-10 h-10 rounded-full border border-black/15 bg-white/70 text-[#171717] hover:border-black transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Hamburger Dropdown Navigation Drawer (Mobile <= 600px & Tablet <= 1024px) */}
+      {/* Responsive Scrollable 6-Item Nav Bar for Mobile (360~414px) & Tablet (768px) */}
+      <nav
+        aria-label="모바일 및 태블릿 섹션 바로가기"
+        className="min-[1025px]:hidden border-t border-black/8 bg-[#F5F4EF]/85 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="flex items-center min-[601px]:justify-center gap-1.5 min-[601px]:gap-2.5 px-4 py-1.5 w-max min-w-full">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="min-h-[36px] inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-[#171717]/80 hover:text-[#171717] hover:bg-white/80 border border-transparent hover:border-black/10 transition-colors whitespace-nowrap shrink-0"
+            >
+              {item.ko}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* Optional Hamburger Expanded Drawer (Mobile <= 600px & Tablet <= 1024px) */}
       {mobileMenuOpen && (
         <nav
-          aria-label="모바일 섹션 이동"
+          aria-label="섹션 상세 메뉴"
           className="min-[1025px]:hidden border-t border-black/8 bg-[#FAF9F5]/95 backdrop-blur-md px-5 py-3 grid grid-cols-2 min-[601px]:grid-cols-3 gap-2"
         >
           {NAV_ITEMS.map((item) => (
