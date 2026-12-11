@@ -55,7 +55,7 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
           return (
             <article
               key={item.id}
-              className="group bg-[#EFECE6]/75 rounded-2xl border border-black/10 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl flex flex-col justify-between h-full"
+              className="group bg-[#EFECE6]/75 rounded-2xl border border-black/10 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl flex flex-col justify-between h-full break-keep"
             >
               <div>
                 {/* Uniform 4:3 Studio Product Photography */}
@@ -77,7 +77,7 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                 {/* Clean Unboxed Metadata */}
                 <div className="mt-5">
                   <div className="flex items-center justify-between gap-2 text-xs text-[#171717]/60 font-mono">
-                    <span>
+                    <span className="break-keep">
                       {item.category} · {item.volume}
                     </span>
                     <button
@@ -112,27 +112,27 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
 
               {/* Olfactory Notes + Commerce & Review Actions */}
               <div className="mt-5 pt-4 border-t border-black/10">
-                <div className="text-xs text-[#171717]/70 font-mono space-y-1 mb-4">
+                <div className="text-xs text-[#171717]/70 font-mono space-y-1 mb-4 break-keep">
                   {item.extraMeta ? (
                     item.extraMeta.map((meta, idx) => (
                       <div key={idx} className="flex justify-between gap-2">
-                        <span className="text-black/45">{meta.label}</span>
-                        <span className="text-right">{meta.value}</span>
+                        <span className="text-black/45 shrink-0">{meta.label}</span>
+                        <span className="text-right break-keep">{meta.value}</span>
                       </div>
                     ))
                   ) : (
                     <>
                       <div className="flex justify-between gap-2">
-                        <span className="text-black/45">Top</span>
-                        <span className="text-right">{item.topNotes}</span>
+                        <span className="text-black/45 shrink-0">Top</span>
+                        <span className="text-right break-keep">{item.topNotes}</span>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <span className="text-black/45">Middle</span>
-                        <span className="text-right">{item.middleNotes}</span>
+                        <span className="text-black/45 shrink-0">Middle</span>
+                        <span className="text-right break-keep">{item.middleNotes}</span>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <span className="text-black/45">Base</span>
-                        <span className="text-right">{item.baseNotes}</span>
+                        <span className="text-black/45 shrink-0">Base</span>
+                        <span className="text-right break-keep">{item.baseNotes}</span>
                       </div>
                     </>
                   )}
@@ -163,9 +163,9 @@ export const SculpturalCollectionSection: React.FC<SculpturalCollectionSectionPr
                     <button
                       type="button"
                       onClick={() => onSelectAndSpray(item.scentKey!)}
-                      className="w-full min-h-[44px] min-[601px]:min-h-[38px] py-2.5 text-xs font-mono tracking-wider text-[#171717]/75 hover:text-[#171717] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full min-h-[44px] min-[601px]:min-h-[38px] py-2.5 text-xs font-mono tracking-wider text-[#171717]/75 hover:text-[#171717] transition-colors cursor-pointer flex items-center justify-center gap-1.5 break-keep"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                       <span>상단 히어로에서 미스트 분사하기</span>
                     </button>
                   )}

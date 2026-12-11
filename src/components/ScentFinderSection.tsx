@@ -249,8 +249,8 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
               </div>
             </>
           ) : (
-            <div className="transition-all duration-500 text-center py-2">
-              <div className="text-xs font-mono uppercase tracking-widest text-[#171717]/60 mb-4 tabular-nums">
+            <div className="transition-all duration-500 text-center py-2 break-keep">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#171717]/60 mb-4 tabular-nums break-keep">
                 Recommended Fragrance · Match {matchScore}
               </div>
 
@@ -269,7 +269,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                 </span>
               </h3>
               {matchedProduct && (
-                <p className="text-sm font-mono tabular-nums text-[#171717]/75 mt-1">
+                <p className="text-sm font-mono tabular-nums text-[#171717]/75 mt-1 break-keep">
                   {matchedProduct.volume} · {formatKRW(matchedProduct.priceKRW)}
                 </p>
               )}
@@ -283,7 +283,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onAddToCart(matchedProduct.id)}
-                    className="min-h-[44px] px-6 py-3 bg-[#171717] text-white text-xs tracking-wider uppercase rounded-full hover:bg-black transition-all shadow-md cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                    className="min-h-[44px] px-6 py-3 bg-[#171717] text-white text-xs tracking-wider uppercase rounded-full hover:bg-black transition-all shadow-md cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 break-keep"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>장바구니 담기</span>
@@ -292,7 +292,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectAndSpray(bestScentKey)}
-                  className="min-h-[44px] px-6 py-3 border border-[#171717] text-[#171717] text-xs tracking-wider uppercase rounded-full hover:bg-[#171717] hover:text-white transition-all cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-6 py-3 border border-[#171717] text-[#171717] text-xs tracking-wider uppercase rounded-full hover:bg-[#171717] hover:text-white transition-all cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 break-keep"
                 >
                   <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                   <span>상단에서 분사해보기</span>
@@ -300,7 +300,7 @@ export const ScentFinderSection: React.FC<ScentFinderSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[44px] px-5 py-3 border border-black/20 text-[#171717]/80 text-xs tracking-wider uppercase rounded-full hover:bg-black/5 transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-5 py-3 border border-black/20 text-[#171717]/80 text-xs tracking-wider uppercase rounded-full hover:bg-black/5 transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 break-keep"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>다시 테스트</span>

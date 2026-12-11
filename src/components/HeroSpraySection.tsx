@@ -115,24 +115,31 @@ export const HeroSpraySection = forwardRef<HeroSpraySectionRef, HeroSpraySection
       if (!canvas || !container) return;
 
       const handleResize = () => {
+        const width = Math.max(1, container.clientWidth);
+        const height = Math.max(1, container.clientHeight);
         const dpr = window.devicePixelRatio || 1;
-        canvas.width = container.clientWidth * dpr;
-        canvas.height = container.clientHeight * dpr;
-        canvas.style.width = `${container.clientWidth}px`;
-        canvas.style.height = `${container.clientHeight}px`;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
       };
 
       handleResize();
       window.addEventListener('resize', handleResize);
 
       let animId: number;
-      const ctx = canvas.getContext('2d');
+      let ctx: CanvasRenderingContext2D | null = null;
+      try {
+        ctx = canvas.getContext('2d');
+      } catch {
+        ctx = null;
+      }
 
       const render = () => {
         if (ctx) {
           const dpr = window.devicePixelRatio || 1;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, container.clientWidth, container.clientHeight);
+          ctx.clearRect(0, 0, Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
 
           const particles = particlesRef.current;
           for (let i = particles.length - 1; i >= 0; i--) {

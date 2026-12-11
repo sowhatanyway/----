@@ -217,15 +217,23 @@ export const AiFaceMatcherSection: React.FC<AiFaceMatcherSectionProps> = ({
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      if (typeof event.target?.result === 'string') {
-        startAnalysis(event.target.result, undefined, mode);
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (typeof event.target?.result === 'string') {
+          startAnalysis(event.target.result, undefined, mode);
+        }
+      };
+      reader.onerror = () => {
+        setIsScanning(false);
+      };
+      reader.readAsDataURL(file);
+    } catch {
+      setIsScanning(false);
+    }
   };
 
   const handleResetPhoto = (e?: React.MouseEvent) => {

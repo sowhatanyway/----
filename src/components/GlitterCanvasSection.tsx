@@ -210,22 +210,27 @@ class ScentSpangle {
     const sw = iw - insetX * 2;
     const sh = ih - insetY * 2;
 
-    if (isFront) {
-      ctx.drawImage(this.img, sx, sy, sw, sh, -r, -r, r * 2, r * 2);
-    } else {
-      // Metallic holographic reverse face of the spangle
-      const backGrad = ctx.createLinearGradient(-r, -r, r, r);
-      backGrad.addColorStop(0, this.accentColor);
-      backGrad.addColorStop(0.5, '#FFFFFF');
-      backGrad.addColorStop(1, this.rimColor);
-      ctx.fillStyle = backGrad;
-      ctx.fillRect(-r, -r, r * 2, r * 2);
+      try {
+        if (isFront) {
+          ctx.drawImage(this.img, sx, sy, sw, sh, -r, -r, r * 2, r * 2);
+        } else {
+          // Metallic holographic reverse face of the spangle
+          const backGrad = ctx.createLinearGradient(-r, -r, r, r);
+          backGrad.addColorStop(0, this.accentColor);
+          backGrad.addColorStop(0.5, '#FFFFFF');
+          backGrad.addColorStop(1, this.rimColor);
+          ctx.fillStyle = backGrad;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
 
-      ctx.save();
-      ctx.globalAlpha *= 0.42;
-      ctx.drawImage(this.img, sx, sy, sw, sh, -r, -r, r * 2, r * 2);
-      ctx.restore();
-    }
+          ctx.save();
+          ctx.globalAlpha *= 0.42;
+          ctx.drawImage(this.img, sx, sy, sw, sh, -r, -r, r * 2, r * 2);
+          ctx.restore();
+        }
+      } catch {
+        ctx.fillStyle = this.rimColor;
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+      }
 
     // Sweeping specular sheen highlight like a glossy tilted sequin
     const sheenPos = Math.sin(this.flipPhase) * r * 1.2;
@@ -321,24 +326,31 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
     if (!canvas || !container) return;
 
     const handleResize = () => {
+      const width = Math.max(1, container.clientWidth);
+      const height = Math.max(1, container.clientHeight);
       const dpr = window.devicePixelRatio || 1;
-      canvas.width = container.clientWidth * dpr;
-      canvas.height = container.clientHeight * dpr;
-      canvas.style.width = `${container.clientWidth}px`;
-      canvas.style.height = `${container.clientHeight}px`;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
 
     let animId: number;
-    const ctx = canvas.getContext('2d');
+    let ctx: CanvasRenderingContext2D | null = null;
+    try {
+      ctx = canvas.getContext('2d');
+    } catch {
+      ctx = null;
+    }
 
     const render = () => {
       if (ctx) {
         const dpr = window.devicePixelRatio || 1;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, container.clientWidth, container.clientHeight);
+        ctx.clearRect(0, 0, Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
 
         const particles = particlesRef.current;
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -554,7 +566,7 @@ export const GlitterCanvasSection: React.FC<GlitterCanvasSectionProps> = ({
         onClick={handleClick}
         className="relative w-full max-w-[1080px] h-[360px] min-[601px]:h-[450px] min-[1025px]:h-[520px] rounded-3xl bg-[#FAF9F5] border border-black/10 shadow-2xl overflow-hidden cursor-crosshair"
       >
-        <canvas ref={canvasRef} className="w-full h-full block touch-none" />
+        <canvas id="glitterCanvas" ref={canvasRef} className="w-full h-full block touch-none" />
 
         <div className="absolute bottom-5 left-1/2 -translate-x-1/2 pointer-events-none text-center flex flex-col items-center gap-1 w-[90%] min-[601px]:w-auto">
           <span className="text-xs font-mono tracking-wider text-[#171717]/70 uppercase bg-white/85 px-3.5 min-[601px]:px-4 py-1.5 rounded-full border border-black/10 shadow-sm backdrop-blur-sm inline-flex items-center justify-center gap-1.5 leading-snug break-keep min-[601px]:whitespace-nowrap">
